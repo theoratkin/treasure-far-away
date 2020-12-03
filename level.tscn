@@ -67,15 +67,15 @@ region = Rect2( 24, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 3 )
-region = Rect2( 32, 16, 8, 16 )
+region = Rect2( 8, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=12]
 atlas = ExtResource( 3 )
-region = Rect2( 8, 16, 8, 16 )
+region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=13]
 atlas = ExtResource( 3 )
-region = Rect2( 16, 16, 8, 16 )
+region = Rect2( 32, 16, 8, 16 )
 
 [sub_resource type="SpriteFrames" id=14]
 animations = [ {
@@ -89,14 +89,14 @@ animations = [ {
 "name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 11 ) ],
-"loop": true,
-"name": "run_jump",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 12 ), SubResource( 13 ) ],
+"frames": [ SubResource( 11 ), SubResource( 12 ) ],
 "loop": true,
 "name": "run",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 13 ) ],
+"loop": true,
+"name": "run_jump",
 "speed": 5.0
 } ]
 
