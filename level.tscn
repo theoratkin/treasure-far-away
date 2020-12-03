@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=2]
+[gd_scene load_steps=27 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/background.png" type="Texture" id=2]
@@ -9,6 +9,8 @@
 [ext_resource path="res://texture/pixel.png" type="Texture" id=7]
 [ext_resource path="res://texture/tree.tres" type="Texture" id=8]
 [ext_resource path="res://texture/tree_trunk.png" type="Texture" id=9]
+[ext_resource path="res://texture/tree_birch_trunk.png" type="Texture" id=10]
+[ext_resource path="res://texture/tree_birch.tres" type="Texture" id=11]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 3 )
@@ -143,6 +145,13 @@ color = Color( 0.839216, 0.541176, 0.360784, 1 )
 
 [node name="top" type="Sprite" parent="tree"]
 texture = ExtResource( 8 )
+
+[node name="tree2" type="Sprite" parent="."]
+position = Vector2( -6, 32 )
+texture = ExtResource( 10 )
+
+[node name="top" type="Sprite" parent="tree2"]
+texture = ExtResource( 11 )
 
 [node name="level" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
