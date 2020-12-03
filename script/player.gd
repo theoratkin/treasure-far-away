@@ -69,7 +69,7 @@ func get_input():
 	
 	if !is_on_floor():
 		sprite.play("jump")
-		blink(true)
+		blink(false)
 	if right or left:
 		blink(false)
 		if !is_on_floor():
