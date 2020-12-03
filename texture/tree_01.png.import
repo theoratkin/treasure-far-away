@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/walk_tiles.png-e0240772b87c5266645f015dcbc91a89.stex"
+path="res://.import/tree_01.png-5dfa61833c63fe3f09e1939690998da1.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://texture/walk_tiles.png"
-dest_files=[ "res://.import/walk_tiles.png-e0240772b87c5266645f015dcbc91a89.stex" ]
+source_file="res://texture/tree_01.png"
+dest_files=[ "res://.import/tree_01.png-5dfa61833c63fe3f09e1939690998da1.stex" ]
 
 [params]
 
@@ -20,7 +20,7 @@ compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0
 flags/repeat=0
-flags/filter=true
+flags/filter=false
 flags/mipmaps=false
 flags/anisotropic=false
 flags/srgb=2
