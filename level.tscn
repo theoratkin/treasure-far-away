@@ -132,9 +132,10 @@ texture = ExtResource( 9 )
 
 [node name="leaves" type="CPUParticles2D" parent="tree"]
 position = Vector2( -1.30368, -8.0205 )
+amount = 10
 lifetime = 5.0
 emission_shape = 2
-emission_rect_extents = Vector2( 25, 1 )
+emission_rect_extents = Vector2( 27, 1 )
 gravity = Vector2( 0, 5 )
 scale_amount = 2.0
 scale_amount_random = 1.0
@@ -162,7 +163,6 @@ script = ExtResource( 6 )
 position = Vector2( 263, 56 )
 frames = SubResource( 3 )
 animation = "idle"
-frame = 1
 playing = true
 
 [node name="player" type="KinematicBody2D" parent="."]
