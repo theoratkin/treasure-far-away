@@ -1,0 +1,82 @@
+extends KinematicBody2D
+
+var run_speed = 50
+var jump_speed = -100
+var gravity = 400
+
+var velocity = Vector2()
+
+var sprite
+var eyelids
+
+func _ready():
+	gender(1)
+	eyelids = get_node("eyelids")
+	blink(true)
+	align_position_to_pixels()
+
+
+func gender(id):
+	if id == 0:
+		sprite = $guy_sprite
+		$girl_sprite.visible = false
+	else:
+		sprite = $girl_sprite
+		$guy_sprite.visible = false
+	sprite.visible = true
+
+
+func blink(state):
+	if !state:
+		eyelids.stop()
+		get_node("eyelid").visible = false
+	else:
+		eyelids.play("eyelid")
+
+
+func align_position_to_pixels():
+	position = Vector2(round(position.x), position.y)
+
+
+func flip(state):
+	transform.x = Vector2(-1 if state else 1, 0)
+
+
+func get_input():
+	velocity.x = 0
+	var right = Input.is_action_pressed('right')
+	var left = Input.is_action_pressed('left')
+	var jump = Input.is_action_just_pressed('jump')
+	
+	if is_on_floor() and jump:
+		velocity.y = jump_speed
+	
+	if right:
+		sprite.play("run")
+		blink(false)
+		flip(false)
+		velocity.x += run_speed
+	if left:
+		sprite.play("run")
+		blink(false)
+		flip(true)
+		velocity.x -= run_speed
+	if !right and !left:
+		sprite.play("idle")
+		blink(true)
+		flip(false)
+		align_position_to_pixels()
+	
+	if !is_on_floor():
+		sprite.play("jump")
+		blink(true)
+	if right or left:
+		blink(false)
+		if !is_on_floor():
+			sprite.play("run_jump")
+
+
+func _physics_process(delta):
+	velocity.y += gravity * delta
+	get_input()
+	velocity = move_and_slide(velocity, Vector2(0, -1))
