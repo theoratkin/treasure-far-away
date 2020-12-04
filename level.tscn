@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/background.png" type="Texture" id=2]
@@ -75,6 +75,10 @@ region = Rect2( 8, 16, 8, 16 )
 atlas = ExtResource( 3 )
 region = Rect2( 16, 16, 8, 16 )
 
+[sub_resource type="AtlasTexture" id=16]
+atlas = ExtResource( 3 )
+region = Rect2( 40, 16, 8, 16 )
+
 [sub_resource type="AtlasTexture" id=13]
 atlas = ExtResource( 3 )
 region = Rect2( 32, 16, 8, 16 )
@@ -96,9 +100,14 @@ animations = [ {
 "name": "run",
 "speed": 5.0
 }, {
+"frames": [ SubResource( 16 ) ],
+"loop": true,
+"name": "run_jump2",
+"speed": 5.0
+}, {
 "frames": [ SubResource( 13 ) ],
 "loop": true,
-"name": "run_jump",
+"name": "run_jump1",
 "speed": 5.0
 } ]
 
@@ -211,7 +220,7 @@ animation = "idle"
 
 [node name="girl_sprite" type="AnimatedSprite" parent="player"]
 frames = SubResource( 14 )
-animation = "idle"
+animation = "run_jump1"
 
 [node name="eyelid" type="Sprite" parent="player"]
 visible = false

@@ -10,6 +10,7 @@ var sprite
 var eyelids
 
 func _ready():
+	randomize()
 	gender(1)
 	eyelids = get_node("eyelids")
 	blink(true)
@@ -52,28 +53,36 @@ func get_input():
 		velocity.y = jump_speed
 	
 	if right:
-		sprite.play("run")
+		if is_on_floor():
+			sprite.play("run")
 		blink(false)
 		flip(false)
 		velocity.x += run_speed
 	if left:
-		sprite.play("run")
+		if is_on_floor():
+			sprite.play("run")
 		blink(false)
 		flip(true)
 		velocity.x -= run_speed
 	if !right and !left:
-		sprite.play("idle")
+		if is_on_floor():
+			sprite.play("idle")
 		blink(true)
 		flip(false)
 		align_position_to_pixels()
 	
 	if !is_on_floor():
-		sprite.play("jump")
+		if not "jump" in sprite.animation:
+			sprite.play("jump")
 		blink(false)
 	if right or left:
 		blink(false)
-		if !is_on_floor():
-			sprite.play("run_jump")
+		print(sprite.animation)
+		if !is_on_floor() and not "run_jump" in sprite.animation:
+			if randi() % 2 == 0:
+				sprite.play("run_jump1")
+			else:
+				sprite.play("run_jump2")
 
 
 func _physics_process(delta):
