@@ -77,7 +77,6 @@ func get_input():
 		blink(false)
 	if right or left:
 		blink(false)
-		print(sprite.animation)
 		if !is_on_floor() and not "run_jump" in sprite.animation:
 			if randi() % 2 == 0:
 				sprite.play("run_jump1")
