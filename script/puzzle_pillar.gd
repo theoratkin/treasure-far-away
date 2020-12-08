@@ -1,5 +1,7 @@
 extends Node2D
 
+onready var player = get_node("/root/root/player")
+
 var pillars = []
 var pillar_reset
 
@@ -18,12 +20,21 @@ func reset(_platform):
 	pillar_reset.bury()
 	for pillar in pillars:
 		pillar.set_height(pillar.initial_height)
+		pillar.swap_directions = false
 
 func _on_platform_jump(platform):
-	if platform.height == 1:
+	if platform.height == platform.min_height:
 		return
 	pillar_reset.elevate()
 	platform.bury()
+	player.position.y += 8
 	for pillar in pillars:
 		if pillar != platform:
-			pillar.elevate()
+			if pillar.height == pillar.max_height:
+				pillar.swap_directions = true
+			if pillar.height == pillar.min_height:
+				pillar.swap_directions = false
+			if not pillar.swap_directions:
+				pillar.elevate()
+			else:
+				pillar.bury()

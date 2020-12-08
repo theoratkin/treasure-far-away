@@ -1,17 +1,18 @@
 extends "res://script/platform.gd"
 
+export var min_height = 1
 
-var max_height = 8
+export var max_height = 10
 
 var initial_height
 var height
 
+var swap_directions = false
 
 func bury():
-	if height == 1:
+	if height == min_height:
 		return
 	position.y += 8
-	player.position.y += 8
 	height -= 1
 
 
