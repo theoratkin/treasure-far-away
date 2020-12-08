@@ -8,6 +8,8 @@ var gravity = 400
 
 var velocity = Vector2()
 
+var startx
+
 var sprite
 var eyelids
 
@@ -17,6 +19,7 @@ func _ready():
 	eyelids = get_node("eyelids")
 	blink(true)
 	align_position_to_pixels()
+	startx = position.x
 
 
 func gender(id):
