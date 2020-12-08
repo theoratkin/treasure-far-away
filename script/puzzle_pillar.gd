@@ -14,7 +14,7 @@ func _ready():
 				pillar_reset.max_height = 2
 				child.connect("on_platform_land", self, "reset")
 
-func reset(platform):
+func reset(_platform):
 	pillar_reset.bury()
 	for pillar in pillars:
 		pillar.set_height(pillar.initial_height)

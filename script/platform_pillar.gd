@@ -22,9 +22,9 @@ func elevate():
 	height += 1
 
 
-func set_height(height):
-	self.height = height
-	position.y = _height_to_y(height)
+func set_height(h):
+	height = h
+	position.y = _height_to_y(h)
 
 
 func _ready():
@@ -32,7 +32,7 @@ func _ready():
 	initial_height = height
 
 
-func _process(delta):
+func _process(_delta):
 	pass
 
 
@@ -40,5 +40,5 @@ func _y_to_height(y):
 	return (128 - y) / 8 - 3
 
 
-func _height_to_y(height):
-	return -((height + 3) * 8 - 128)
+func _height_to_y(h):
+	return -((h + 3) * 8 - 128)
