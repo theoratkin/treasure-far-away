@@ -141,7 +141,7 @@ tracks/0/keys = {
 
 [node name="root" type="Node2D"]
 script = ExtResource( 4 )
-first_scene = "puzzle2"
+first_scene = "old_man_dialogue1"
 
 [node name="music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 5 )

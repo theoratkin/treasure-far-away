@@ -85,6 +85,7 @@ tile_data = PoolIntArray( 524287, 536870913, 65536, 589823, 536870913, 65536, 65
 
 [node name="portal" parent="." instance=ExtResource( 2 )]
 position = Vector2( 2560, 0 )
+level = "puzzle2"
 
 [editable path="puzzle1"]
 
