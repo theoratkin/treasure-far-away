@@ -175,6 +175,7 @@ offset = Vector2( 0, 0.5 )
 "player",
 ]]
 position = Vector2( 40, 96 )
+z_index = 5
 script = ExtResource( 1 )
 
 [node name="shape" type="CollisionShape2D" parent="player"]
