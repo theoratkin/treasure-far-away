@@ -1,5 +1,7 @@
 extends KinematicBody2D
 
+signal on_jump
+
 var run_speed = 50
 var jump_speed = -100
 var gravity = 400
@@ -51,6 +53,7 @@ func get_input():
 	
 	if is_on_floor() and jump:
 		velocity.y = jump_speed
+		emit_signal("on_jump")
 	
 	if right:
 		if is_on_floor():
