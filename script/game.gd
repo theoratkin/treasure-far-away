@@ -1,12 +1,15 @@
 extends Node2D
 
+
 onready var player = get_node("/root/root/player")
 onready var camera = get_node("/root/root/camera")
 
 var current_scene = null
 
+
 func _ready():
 	load_scene("old_man_dialogue1")
+
 
 func load_scene(scene_name):
 	var scene = load("res://scene/" + scene_name + ".tscn").instance()

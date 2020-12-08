@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=2]
+[gd_scene load_steps=24 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://script/camera.gd" type="Script" id=2]
@@ -7,6 +7,36 @@
 [ext_resource path="res://audio/omega_sagittarii.ogg" type="AudioStream" id=5]
 [ext_resource path="res://texture/pixel.png" type="Texture" id=6]
 [ext_resource path="res://texture/characters.png" type="Texture" id=7]
+
+[sub_resource type="Animation" id=19]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/path = NodePath("fade_sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="Animation" id=20]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/path = NodePath("fade_sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ), Color( 0, 0, 0, 0 ) ]
+}
 
 [sub_resource type="CapsuleShape2D" id=5]
 radius = 2.40424
@@ -130,6 +160,17 @@ limit_left = 0
 smoothing_enabled = true
 script = ExtResource( 2 )
 
+[node name="fade" type="AnimationPlayer" parent="camera"]
+anims/fadein = SubResource( 19 )
+anims/fadeout = SubResource( 20 )
+
+[node name="fade_sprite" type="Sprite" parent="camera"]
+modulate = Color( 0, 0, 0, 0 )
+scale = Vector2( 500, 128 )
+z_index = 10
+texture = ExtResource( 6 )
+offset = Vector2( 0, 0.5 )
+
 [node name="player" type="KinematicBody2D" parent="." groups=[
 "player",
 ]]
@@ -159,3 +200,4 @@ texture = ExtResource( 6 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
 anims/eyelid = SubResource( 18 )
+[connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]

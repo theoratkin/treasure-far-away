@@ -2,6 +2,8 @@ extends KinematicBody2D
 
 signal on_jump
 
+var can_move = true
+
 var run_speed = 50
 var jump_speed = -140
 var gravity = 400
@@ -91,6 +93,8 @@ func get_input():
 
 
 func _physics_process(delta):
+	if not can_move:
+		return
 	velocity.y += gravity * delta
 	get_input()
 	velocity = move_and_slide(velocity, Vector2(0, -1))

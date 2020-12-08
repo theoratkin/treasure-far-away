@@ -1,9 +1,24 @@
 extends Camera2D
 
 
+signal on_fade_finish
+
+
 onready var player = get_node("/root/root/player")
 
+onready var _fade = get_node("fade")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(_delta):
 	position.x = player.position.x
+
+
+func fade():
+	_fade.play("fadein")
+
+
+func _on_fade_animation_finished(anim_name):
+	if not anim_name == "fadein":
+		return
+	emit_signal("on_fade_finish")
+	_fade.play("fadeout")
