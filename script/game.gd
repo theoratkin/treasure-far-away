@@ -1,5 +1,7 @@
 extends Node2D
 
+export(String, "old_man_dialogue1", "puzzle1", "monastery") \
+var first_scene
 
 onready var player = get_node("/root/root/player")
 onready var camera = get_node("/root/root/camera")
@@ -8,7 +10,7 @@ var current_scene = null
 
 
 func _ready():
-	load_scene("old_man_dialogue1")
+	load_scene(first_scene)
 
 
 func load_scene(scene_name):
