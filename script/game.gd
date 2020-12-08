@@ -1,5 +1,6 @@
 extends Node2D
 
+
 export(String, "old_man_dialogue1", "puzzle1", "monastery") \
 var first_scene
 

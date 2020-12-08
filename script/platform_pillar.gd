@@ -37,8 +37,8 @@ func _process(_delta):
 
 
 func _y_to_height(y):
-	return (128 - y) / 8 - 3
+	return -y / 8
 
 
 func _height_to_y(h):
-	return -((h + 3) * 8 - 128)
+	return -h * 8
