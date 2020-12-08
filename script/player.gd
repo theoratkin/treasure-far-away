@@ -3,7 +3,7 @@ extends KinematicBody2D
 signal on_jump
 
 var run_speed = 50
-var jump_speed = -100
+var jump_speed = -140
 var gravity = 400
 
 var velocity = Vector2()
