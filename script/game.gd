@@ -1,7 +1,12 @@
 extends Node2D
 
 
-export(String, "old_man_dialogue1", "puzzle1", "puzzle2", "monastery") \
+export(String,
+	"old_man_dialogue1",
+	"puzzle1",
+	"puzzle2",
+	"puzzle3",
+	"monastery") \
 var first_scene
 
 onready var player = get_node("/root/root/player")

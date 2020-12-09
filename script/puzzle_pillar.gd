@@ -8,13 +8,15 @@ var pillar_reset
 func _ready():
 	for child in get_children():
 		if "platform" in child.get_groups():
-			if child.name != "reset":
+			if "platform" in child.name:
 				pillars.append(child)
 				child.connect("on_platform_jump", self, "_on_platform_jump")
-			else:
+			elif child.name == "reset":
 				pillar_reset = child
 				pillar_reset.max_height = 2
 				child.connect("on_platform_land", self, "reset")
+			elif "trigger" in child.name:
+				child.connect("on_platform_land", self, "_trigger_all_pillars")
 
 func reset(_platform):
 	pillar_reset.bury()
@@ -30,11 +32,19 @@ func _on_platform_jump(platform):
 	#player.position.y += 8
 	for pillar in pillars:
 		if pillar != platform:
-			if pillar.height == pillar.max_height:
-				pillar.swap_directions = true
-			if pillar.height == pillar.min_height:
-				pillar.swap_directions = false
-			if not pillar.swap_directions:
-				pillar.elevate()
-			else:
-				pillar.bury()
+			_trigger_pillar(pillar)
+
+
+func _trigger_pillar(pillar):
+	if pillar.height == pillar.max_height:
+		pillar.swap_directions = true
+	if pillar.height == pillar.min_height:
+		pillar.swap_directions = false
+	if not pillar.swap_directions:
+		pillar.elevate()
+	else:
+		pillar.bury()
+
+func _trigger_all_pillars(_platform):
+	for pillar in pillars:
+		_trigger_pillar(pillar)
