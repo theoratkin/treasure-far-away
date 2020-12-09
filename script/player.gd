@@ -18,7 +18,6 @@ var sprite
 var eyelids
 
 func _ready():
-	randomize()
 	gender(1)
 	eyelids = get_node("eyelids")
 	blink(true)

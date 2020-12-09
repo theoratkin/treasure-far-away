@@ -11,6 +11,7 @@ var current_scene = null
 
 
 func _ready():
+	randomize()
 	load_scene(first_scene)
 
 
