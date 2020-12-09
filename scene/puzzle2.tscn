@@ -82,7 +82,7 @@ __meta__ = {
 
 [node name="portal" parent="." instance=ExtResource( 4 )]
 position = Vector2( 2560, 0 )
-level = "monastery"
+level = "puzzle3"
 
 [editable path="puzzle1"]
 
