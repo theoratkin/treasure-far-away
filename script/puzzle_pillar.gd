@@ -47,5 +47,6 @@ func _trigger_pillar(pillar):
 		pillar.bury()
 
 func _trigger_all_pillars(_platform):
+	pillar_reset.elevate()
 	for pillar in pillars:
 		_trigger_pillar(pillar)
