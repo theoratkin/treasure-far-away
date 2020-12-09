@@ -38,7 +38,6 @@ tile_data = PoolIntArray( 524274, 536870913, 0, 589810, 536870913, 65536, 655346
 position = Vector2( 496, 96 )
 frames = SubResource( 3 )
 animation = "idle"
-frame = 1
 playing = true
 
 [node name="portal" parent="." instance=ExtResource( 7 )]
