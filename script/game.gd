@@ -15,12 +15,12 @@ func _ready():
 
 
 func load_scene(scene_name):
-	var scene = load("res://scene/" + scene_name + ".tscn").instance()
-	add_child(scene)
-	if current_scene:
-		remove_child(current_scene)
-	current_scene = scene
 	player.position.x = player.startx
 	camera.position.x = player.position.x
 	camera.force_update_scroll()
 	camera.reset_smoothing()
+	var scene = load("res://scene/" + scene_name + ".tscn").instance()
+	add_child(scene)
+	if current_scene:
+		current_scene.queue_free()
+	current_scene = scene
