@@ -13,7 +13,8 @@ func _ready():
 				child.connect("on_platform_jump", self, "_on_platform_jump")
 			elif child.name == "reset":
 				pillar_reset = child
-				pillar_reset.max_height = 2
+				pillar_reset.min_height = 0
+				pillar_reset.max_height = 1
 				child.connect("on_platform_land", self, "reset")
 			elif "trigger" in child.name:
 				child.connect("on_enter", self, "_trigger_all_pillars")

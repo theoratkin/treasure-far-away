@@ -10,9 +10,6 @@
 [node name="puzzle1" parent="." instance=ExtResource( 3 )]
 position = Vector2( 512, 104 )
 
-[node name="reset" parent="puzzle1" index="0"]
-position = Vector2( 0, -8 )
-
 [node name="wall" parent="puzzle1" index="1"]
 position = Vector2( 96, -56 )
 
@@ -24,9 +21,6 @@ position = Vector2( 64, -24 )
 
 [node name="puzzle2" parent="." instance=ExtResource( 3 )]
 position = Vector2( 1024, 104 )
-
-[node name="reset" parent="puzzle2" index="0"]
-position = Vector2( 0, -8 )
 
 [node name="wall" parent="puzzle2" index="1"]
 position = Vector2( 128, -72 )
@@ -43,9 +37,6 @@ position = Vector2( 96, -16 )
 [node name="puzzle3" parent="." instance=ExtResource( 3 )]
 position = Vector2( 1536, 104 )
 
-[node name="reset" parent="puzzle3" index="0"]
-position = Vector2( 0, -8 )
-
 [node name="wall" parent="puzzle3" index="1"]
 position = Vector2( 128, -72 )
 
@@ -60,9 +51,6 @@ position = Vector2( 96, -24 )
 
 [node name="puzzle4" parent="." instance=ExtResource( 3 )]
 position = Vector2( 2048, 104 )
-
-[node name="reset" parent="puzzle4" index="0"]
-position = Vector2( 0, -8 )
 
 [node name="wall" parent="puzzle4" index="1"]
 position = Vector2( 128, -72 )
