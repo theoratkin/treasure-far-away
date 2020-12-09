@@ -15,6 +15,7 @@ var move
 
 var ground_y
 
+onready var _shape = get_node("StaticBody2D/CollisionShape2D")
 
 func bury():
 	if height == min_height:
@@ -57,6 +58,10 @@ func _process(delta):
 		$dustr.visible = false
 	if playerInside:
 		player.snap = moving
+	if player.position.y + 7 <= global_position.y:
+		_shape.set_deferred("disabled", false)
+	else:
+		_shape.set_deferred("disabled", true)
 
 
 func _randomize_dust():

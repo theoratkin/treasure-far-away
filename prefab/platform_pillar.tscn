@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 1 )
 
-[sub_resource type="RectangleShape2D" id=2]
+[sub_resource type="RectangleShape2D" id=8]
 extents = Vector2( 8, 1 )
 
 [sub_resource type="AtlasTexture" id=3]
@@ -54,20 +54,18 @@ visible = false
 position = Vector2( 0, -1 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource( 2 )
+shape = SubResource( 8 )
 
 [node name="dustr" type="AnimatedSprite" parent="."]
 visible = false
 position = Vector2( 12, 4 )
 frames = SubResource( 7 )
-frame = 1
 playing = true
 
 [node name="dustl" type="AnimatedSprite" parent="."]
 visible = false
 position = Vector2( -12, 4 )
 frames = SubResource( 7 )
-frame = 1
 playing = true
 flip_h = true
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
