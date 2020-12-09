@@ -2,6 +2,7 @@ extends Node2D
 
 signal on_platform_jump
 signal on_platform_land
+signal on_platform_exit
 
 var playerInside = false
 var playerJumpedOnPlatform = false
@@ -33,3 +34,4 @@ func _on_Area2D_body_exited(body):
 	var groups = body.get_groups()
 	if "player" in groups:
 		playerInside = false
+		emit_signal("on_platform_exit")

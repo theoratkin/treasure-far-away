@@ -4,6 +4,8 @@ signal on_jump
 
 var can_move = true
 
+var snap = false
+
 var run_speed = 50
 var jump_speed = -140
 var gravity = 400
@@ -97,4 +99,7 @@ func _physics_process(delta):
 		return
 	velocity.y += gravity * delta
 	get_input()
-	velocity = move_and_slide(velocity, Vector2(0, -1))
+	if not snap:
+		velocity = move_and_slide(velocity, Vector2(0, -1))
+	else:
+		velocity = move_and_slide_with_snap(velocity, Vector2(0, 8), Vector2(0, -1))

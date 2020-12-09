@@ -27,7 +27,7 @@ func _on_platform_jump(platform):
 		return
 	pillar_reset.elevate()
 	platform.bury()
-	player.position.y += 8
+	#player.position.y += 8
 	for pillar in pillars:
 		if pillar != platform:
 			if pillar.height == pillar.max_height:
