@@ -13,6 +13,9 @@ var swap_directions = false
 
 var move
 
+var ground_y
+
+
 func bury():
 	if height == min_height:
 		return
@@ -35,14 +38,30 @@ func set_height(h):
 func _ready():
 	height = _y_to_height(position.y)
 	initial_height = height
+	ground_y = get_parent().position.y
 	move = position
 	connect("on_platform_exit", self, "_on_platform_exit")
+	_randomize_dust()
 
 
 func _process(delta):
 	position = position.move_toward(move, movement_speed * delta)
+	var moving = position != move
+	if moving:
+		$dustl.visible = true
+		$dustr.visible = true
+		$dustl.global_position.y = ground_y - 4
+		$dustr.global_position.y = ground_y - 4
+	else:
+		$dustl.visible = false
+		$dustr.visible = false
 	if playerInside:
-		player.snap = position != move
+		player.snap = moving
+
+
+func _randomize_dust():
+	$dustl.frame = randi() % $dustl.frames.get_frame_count("default")
+	$dustr.frame = $dustl.frame
 
 
 func _on_platform_exit():

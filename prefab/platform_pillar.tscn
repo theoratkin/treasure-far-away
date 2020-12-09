@@ -1,14 +1,38 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://script/platform_pillar.gd" type="Script" id=1]
 [ext_resource path="res://texture/platform_grass.png" type="Texture" id=2]
-
+[ext_resource path="res://texture/dust1.png" type="Texture" id=3]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 1 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 1 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 3 )
+region = Rect2( 8, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 3 )
+region = Rect2( 16, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 3 )
+region = Rect2( 24, 0, 8, 8 )
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [ SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [node name="platform" type="Sprite" groups=[
 "platform",
@@ -31,5 +55,20 @@ position = Vector2( 0, -1 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource( 2 )
+
+[node name="dustr" type="AnimatedSprite" parent="."]
+visible = false
+position = Vector2( 12, 4 )
+frames = SubResource( 7 )
+frame = 1
+playing = true
+
+[node name="dustl" type="AnimatedSprite" parent="."]
+visible = false
+position = Vector2( -12, 4 )
+frames = SubResource( 7 )
+frame = 1
+playing = true
+flip_h = true
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_Area2D_body_exited"]

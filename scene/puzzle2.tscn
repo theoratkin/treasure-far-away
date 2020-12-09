@@ -13,20 +13,23 @@ position = Vector2( 512, 104 )
 [node name="reset" parent="puzzle1" index="0"]
 position = Vector2( 0, -8 )
 
+[node name="wall" parent="puzzle1" index="1"]
+position = Vector2( 168, -88 )
+
 [node name="platform1" parent="puzzle1" instance=ExtResource( 3 )]
 position = Vector2( 32, -24 )
 
 [node name="platform2" parent="puzzle1" instance=ExtResource( 3 )]
 position = Vector2( 136, -56 )
 
-[node name="wall" parent="puzzle1" index="3"]
-position = Vector2( 168, -88 )
-
 [node name="puzzle2" parent="." instance=ExtResource( 2 )]
 position = Vector2( 1024, 104 )
 
 [node name="reset" parent="puzzle2" index="0"]
 position = Vector2( 0, -8 )
+
+[node name="wall" parent="puzzle2" index="1"]
+position = Vector2( 168, -80 )
 
 [node name="platform1" parent="puzzle2" instance=ExtResource( 3 )]
 position = Vector2( 32, -80 )
@@ -38,14 +41,14 @@ position = Vector2( 136, -16 )
 position = Vector2( 104, -48 )
 min_height = 4
 
-[node name="wall" parent="puzzle2" index="4"]
-position = Vector2( 168, -80 )
-
 [node name="puzzle3" parent="." instance=ExtResource( 2 )]
 position = Vector2( 1536, 104 )
 
 [node name="reset" parent="puzzle3" index="0"]
 position = Vector2( 0, -8 )
+
+[node name="wall" parent="puzzle3" index="1"]
+position = Vector2( 168, -88 )
 
 [node name="platform1" parent="puzzle3" instance=ExtResource( 3 )]
 position = Vector2( 72, -64 )
@@ -56,14 +59,14 @@ position = Vector2( 104, -24 )
 [node name="platform3" parent="puzzle3" instance=ExtResource( 3 )]
 position = Vector2( 136, -24 )
 
-[node name="wall" parent="puzzle3" index="4"]
-position = Vector2( 168, -88 )
-
 [node name="puzzle4" parent="." instance=ExtResource( 2 )]
 position = Vector2( 2048, 104 )
 
 [node name="reset" parent="puzzle4" index="0"]
 position = Vector2( 0, -8 )
+
+[node name="wall" parent="puzzle4" index="1"]
+position = Vector2( 160, -88 )
 
 [node name="platform1" parent="puzzle4" instance=ExtResource( 3 )]
 position = Vector2( 32, -24 )
@@ -78,9 +81,6 @@ max_height = 6
 
 [node name="platform4" parent="puzzle4" instance=ExtResource( 3 )]
 position = Vector2( 128, -80 )
-
-[node name="wall" parent="puzzle4" index="5"]
-position = Vector2( 160, -88 )
 
 [node name="level" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
