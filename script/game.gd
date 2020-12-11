@@ -22,6 +22,7 @@ onready var _pause_menu = get_node("gui/pause")
 onready var _options_menu = get_node("gui/options")
 
 var paused = false
+var player_force_stop = false
 
 func _ready():
 	randomize()
@@ -66,7 +67,7 @@ func play():
 
 func resume():
 	_unpause()
-	if not get_node("gui/dialogue").visible:
+	if not get_node("gui/dialogue").visible and not player_force_stop:
 		player.can_move = true
 
 
@@ -86,3 +87,32 @@ func load_scene(scene_name):
 	if current_scene:
 		current_scene.queue_free()
 	current_scene = scene
+
+
+func _on_dialogue_end(index):
+	if index == 3:
+		get_node("monastery/door").play("open")
+		get_node("monastery/monks/guard1").play("point")
+	if index == 4:
+		player.can_move = false
+		player_force_stop = true
+		get_node("monastery/monks/guide1").connect("on_stop", self, "_on_monk_stop")
+		get_node("monastery/monks/guide1").walk(850)
+		get_node("monastery/monks/guide2").walk(850)
+
+
+func _on_monk_stop():
+	player.can_move = true
+	player_force_stop = false
+	get_node("monastery/monks/guide1").queue_free()
+	get_node("monastery/monks/guide2").queue_free()
+
+
+func _on_dialogue_proceed(key):
+	if key == "d4_b1_c3":
+		get_node("monastery/monks/guide1").play("unhood")
+		get_node("monastery/monks/guide2").play("unhood")
+	if key == "d4_b1_c9":
+		get_node("monastery/monks/guide1").play("point")
+	if key == "d4_b1_c10":
+		get_node("monastery/monks/guide1").play("idle")

@@ -2,6 +2,7 @@ extends Node2D
 
 
 signal on_dialogue_end
+signal on_dialogue_proceed
 
 
 export var dialogue_index = 1
@@ -46,6 +47,7 @@ func start_dialogue():
 	player.can_move = false
 	dialogue.visible = true
 	dialogue_started = true
+	proceed()
 
 
 func end_dialogue():
@@ -78,6 +80,7 @@ func proceed():
 	_index += 1
 	if props.goto > 0:
 		_goto(props.goto)
+	emit_signal("on_dialogue_proceed", key)
 
 
 func _ready():
@@ -86,9 +89,9 @@ func _ready():
 	dialogue_text.modulate = interlocutor_color
 	for i in range(dialogue_choices.get_child_count()):
 		dialogue_choices.get_child(i).modulate = player_color
-	proceed()
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
 	connect("on_dialogue_end", game, "_on_dialogue_end")
+	connect("on_dialogue_proceed", game, "_on_dialogue_proceed")
 	game.connect("on_unpause", self, "_on_unpause")
 
 
