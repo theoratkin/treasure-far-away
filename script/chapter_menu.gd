@@ -5,6 +5,7 @@ onready var game = get_node("/root/root")
 
 var scene_to_load
 var ignore_input = false
+var _fade_signal_connected = false
 
 func _ready():
 	pass
@@ -30,7 +31,9 @@ func _handle_button(button):
 		visible = false
 		return
 	visible = false
-	game.camera.connect("on_fade_finish", self, "_on_fade_finish")
+	if not _fade_signal_connected:
+		game.camera.connect("on_fade_finish", self, "_on_fade_finish")
+		_fade_signal_connected = true
 	scene_to_load = button
 	game.camera.fade("chapters")
 
