@@ -1,17 +1,17 @@
 [gd_scene load_steps=34 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
-[ext_resource path="res://script/camera.gd" type="Script" id=2]
-[ext_resource path="res://texture/background.png" type="Texture" id=3]
-[ext_resource path="res://script/game.gd" type="Script" id=4]
-[ext_resource path="res://audio/omega_sagittarii.ogg" type="AudioStream" id=5]
-[ext_resource path="res://texture/pixel.png" type="Texture" id=6]
-[ext_resource path="res://texture/characters.png" type="Texture" id=7]
-[ext_resource path="res://gui/theme/default.tres" type="Theme" id=8]
-[ext_resource path="res://script/main_menu.gd" type="Script" id=9]
-[ext_resource path="res://script/text_button.gd" type="Script" id=10]
-[ext_resource path="res://script/options_menu.gd" type="Script" id=11]
-[ext_resource path="res://script/text_option.gd" type="Script" id=12]
+[ext_resource path="res://gui/theme/default.tres" type="Theme" id=2]
+[ext_resource path="res://script/camera.gd" type="Script" id=3]
+[ext_resource path="res://texture/pixel.png" type="Texture" id=4]
+[ext_resource path="res://script/text_option.gd" type="Script" id=5]
+[ext_resource path="res://script/game.gd" type="Script" id=6]
+[ext_resource path="res://script/main_menu.gd" type="Script" id=7]
+[ext_resource path="res://texture/characters.png" type="Texture" id=8]
+[ext_resource path="res://script/text_button.gd" type="Script" id=9]
+[ext_resource path="res://script/options_menu.gd" type="Script" id=10]
+[ext_resource path="res://audio/omega_sagittarii.ogg" type="AudioStream" id=11]
+[ext_resource path="res://texture/background.png" type="Texture" id=12]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -48,31 +48,31 @@ radius = 2.40424
 height = 6.16028
 
 [sub_resource type="AtlasTexture" id=4]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 0, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=5]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 24, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=6]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 32, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=7]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 8, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=8]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 16, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 48, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=10]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 40, 0, 8, 16 )
 
 [sub_resource type="SpriteFrames" id=11]
@@ -104,31 +104,31 @@ animations = [ {
 } ]
 
 [sub_resource type="AtlasTexture" id=12]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 0, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=13]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 24, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=14]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 32, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=15]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 8, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=16]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=17]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 48, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=18]
-atlas = ExtResource( 7 )
+atlas = ExtResource( 8 )
 region = Rect2( 40, 16, 8, 16 )
 
 [sub_resource type="SpriteFrames" id=19]
@@ -205,11 +205,11 @@ tracks/1/keys = {
 }
 
 [node name="root" type="Node2D"]
-script = ExtResource( 4 )
+script = ExtResource( 6 )
 first_scene = "intro"
 
 [node name="music" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 5 )
+stream = ExtResource( 11 )
 
 [node name="camera" type="Camera2D" parent="."]
 position = Vector2( 40, 0 )
@@ -218,13 +218,13 @@ current = true
 zoom = Vector2( 0.25, 0.25 )
 limit_left = 0
 smoothing_enabled = true
-script = ExtResource( 2 )
+script = ExtResource( 3 )
 
 [node name="background" type="Sprite" parent="camera"]
 modulate = Color( 0.545098, 0.611765, 0.694118, 1 )
 position = Vector2( 72, 64 )
 scale = Vector2( 5, 1 )
-texture = ExtResource( 3 )
+texture = ExtResource( 12 )
 
 [node name="fade" type="AnimationPlayer" parent="camera"]
 anims/fadein = SubResource( 1 )
@@ -235,7 +235,7 @@ modulate = Color( 0, 0, 0, 0 )
 position = Vector2( 72, 0 )
 scale = Vector2( 640, 128 )
 z_index = 10
-texture = ExtResource( 6 )
+texture = ExtResource( 4 )
 offset = Vector2( 0, 0.5 )
 
 [node name="player" type="KinematicBody2D" parent="." groups=[
@@ -264,14 +264,14 @@ visible = false
 modulate = Color( 0.660156, 0.619074, 0.551849, 1 )
 position = Vector2( 0.5, -1.5 )
 scale = Vector2( 1.01, 1.01 )
-texture = ExtResource( 6 )
+texture = ExtResource( 4 )
 
 [node name="eyelid2" type="Sprite" parent="player"]
 visible = false
 modulate = Color( 0.660156, 0.619074, 0.551849, 1 )
 position = Vector2( -1.5, -1.5 )
 scale = Vector2( 1.01, 1.01 )
-texture = ExtResource( 6 )
+texture = ExtResource( 4 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
 anims/eyelid = SubResource( 20 )
@@ -293,7 +293,7 @@ __meta__ = {
 modulate = Color( 0.678431, 0.705882, 0.752941, 1 )
 margin_right = 816.0
 margin_bottom = 128.0
-texture = ExtResource( 3 )
+texture = ExtResource( 12 )
 stretch_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
@@ -304,7 +304,7 @@ modulate = Color( 0.431373, 0.27451, 0.247059, 1 )
 margin_top = 56.0
 margin_right = 816.0
 margin_bottom = 72.0
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 align = 1
 __meta__ = {
 "_edit_use_anchors_": false
@@ -316,7 +316,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 margin_top = -47.0
 margin_bottom = 47.0
-script = ExtResource( 9 )
+script = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -331,10 +331,10 @@ margin_right = 896.0
 margin_bottom = 16.0
 focus_neighbour_bottom = NodePath("../options")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Play"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="options" type="Label" parent="gui/main/buttons"]
@@ -344,10 +344,10 @@ margin_bottom = 42.0
 focus_neighbour_top = NodePath("../play")
 focus_neighbour_bottom = NodePath("../credits")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Options"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="credits" type="Label" parent="gui/main/buttons"]
@@ -357,10 +357,10 @@ margin_bottom = 68.0
 focus_neighbour_top = NodePath("../options")
 focus_neighbour_bottom = NodePath("../exit")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Credits"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="exit" type="Label" parent="gui/main/buttons"]
@@ -369,10 +369,10 @@ margin_right = 896.0
 margin_bottom = 94.0
 focus_neighbour_top = NodePath("../credits")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Exit"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="pause" type="MarginContainer" parent="gui"]
@@ -382,7 +382,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 margin_top = -47.0
 margin_bottom = 47.0
-script = ExtResource( 9 )
+script = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -397,10 +397,10 @@ margin_right = 896.0
 margin_bottom = 16.0
 focus_neighbour_bottom = NodePath("../skip")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Continue"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="skip" type="Label" parent="gui/pause/buttons"]
@@ -410,10 +410,10 @@ margin_bottom = 42.0
 focus_neighbour_top = NodePath("../continue")
 focus_neighbour_bottom = NodePath("../options")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Skip puzzle"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="options" type="Label" parent="gui/pause/buttons"]
@@ -423,10 +423,10 @@ margin_bottom = 68.0
 focus_neighbour_top = NodePath("../skip")
 focus_neighbour_bottom = NodePath("../go_to_main")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Options"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="go_to_main" type="Label" parent="gui/pause/buttons"]
@@ -435,10 +435,10 @@ margin_right = 896.0
 margin_bottom = 94.0
 focus_neighbour_top = NodePath("../options")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Main menu"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="options" type="MarginContainer" parent="gui"]
@@ -448,7 +448,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 margin_top = -47.0
 margin_bottom = 47.0
-script = ExtResource( 11 )
+script = ExtResource( 10 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -463,10 +463,10 @@ margin_right = 896.0
 margin_bottom = 16.0
 focus_neighbour_bottom = NodePath("../music")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Language: English"
 align = 1
-script = ExtResource( 12 )
+script = ExtResource( 5 )
 loc_prefix = "ui_options_"
 
 [node name="music" type="Label" parent="gui/options/buttons"]
@@ -476,10 +476,10 @@ margin_bottom = 42.0
 focus_neighbour_top = NodePath("../language")
 focus_neighbour_bottom = NodePath("../sound")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Music: 50%"
 align = 1
-script = ExtResource( 12 )
+script = ExtResource( 5 )
 loc_prefix = "ui_options_"
 
 [node name="sound" type="Label" parent="gui/options/buttons"]
@@ -489,10 +489,10 @@ margin_bottom = 68.0
 focus_neighbour_top = NodePath("../music")
 focus_neighbour_bottom = NodePath("../back")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Sound: 100%"
 align = 1
-script = ExtResource( 12 )
+script = ExtResource( 5 )
 loc_prefix = "ui_options_"
 
 [node name="back" type="Label" parent="gui/options/buttons"]
@@ -501,10 +501,10 @@ margin_right = 896.0
 margin_bottom = 94.0
 focus_neighbour_top = NodePath("../sound")
 focus_mode = 2
-theme = ExtResource( 8 )
+theme = ExtResource( 2 )
 text = "Back"
 align = 1
-script = ExtResource( 10 )
+script = ExtResource( 9 )
 loc_prefix = "ui_"
 
 [node name="credits" type="MarginContainer" parent="gui"]
