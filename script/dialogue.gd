@@ -1,6 +1,9 @@
 extends Node2D
 
 
+signal on_dialogue_end
+
+
 export var dialogue_index = 1
 export(Color) var interlocutor_color = Color("6e463f")
 export(Color) var player_color = Color("404f6c")
@@ -8,6 +11,7 @@ export(Color) var player_color = Color("404f6c")
 
 onready var dialogue = get_node("/root/root/gui/dialogue")
 onready var dialogue_text = dialogue.get_node("text")
+onready var dialogue_choices = dialogue.get_node("choices")
 
 onready var game = get_node("/root/root")
 onready var player = get_node("/root/root/player")
@@ -47,6 +51,7 @@ func start_dialogue():
 func end_dialogue():
 	player.can_move = true
 	dialogue.visible = false
+	emit_signal("on_dialogue_end", dialogue_index)
 	queue_free()
 
 
@@ -79,8 +84,11 @@ func _ready():
 	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
 	_default_line_spacing = dialogue_text.get_constant("line_spacing")
 	dialogue_text.modulate = interlocutor_color
+	for i in range(dialogue_choices.get_child_count()):
+		dialogue_choices.get_child(i).modulate = player_color
 	proceed()
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
+	connect("on_dialogue_end", game, "_on_dialogue_end")
 	game.connect("on_unpause", self, "_on_unpause")
 
 
@@ -142,13 +150,15 @@ func _parse_key(key) -> KeyProps:
 
 func _choice_mode():
 	_choice = true
-	dialogue_text.modulate = player_color
-	dialogue_text.add_constant_override("line_spacing", _CHOICE_LINE_SPACING)
 	for i in range(_index, len(_keys)):
 		if not "r" in _keys[i]:
 			_index = i
 			break
 		_choices.append(_keys[i])
+	for i in range(dialogue_choices.get_child_count()):
+		dialogue_choices.get_child(i).visible = false
+	dialogue_text.visible = false
+	dialogue_choices.visible = true
 	_update_choices_text()
 
 
@@ -158,20 +168,18 @@ func _choose():
 	_choice = false
 	_choices.clear()
 	_selected_choice = 0
-	dialogue_text.add_constant_override("line_spacing", _default_line_spacing)
-	dialogue_text.modulate = interlocutor_color
+	dialogue_text.visible = true
+	dialogue_choices.visible = false
 
 
 func _update_choices_text():
-	var res = ""
 	for i in range(len(_choices)):
 		var format = "%s"
 		if i == _selected_choice:
 			format = "[ %s ]"
-		if len(res) > 0:
-			res += "\n"
-		res += format % tr(_choices[i])
-	set_text(res)
+		var choice = dialogue_choices.get_child(i)
+		choice.visible = true
+		choice.text = format % tr(_choices[i])
 
 
 func _on_body_entered(body):

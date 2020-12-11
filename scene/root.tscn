@@ -306,7 +306,61 @@ margin_top = 56.0
 margin_right = 816.0
 margin_bottom = 72.0
 theme = ExtResource( 2 )
+text = "Test Text"
 align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="choices" type="VBoxContainer" parent="gui/dialogue"]
+visible = false
+margin_right = 816.0
+margin_bottom = 128.0
+custom_constants/separation = 20
+alignment = 1
+
+[node name="choice1" type="Label" parent="gui/dialogue/choices"]
+visible = false
+modulate = Color( 0.431373, 0.27451, 0.247059, 1 )
+margin_top = 56.0
+margin_right = 816.0
+margin_bottom = 72.0
+focus_neighbour_bottom = NodePath("../choice2")
+theme = ExtResource( 2 )
+text = "Test Text"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="choice2" type="Label" parent="gui/dialogue/choices"]
+visible = false
+modulate = Color( 0.431373, 0.27451, 0.247059, 1 )
+margin_top = 74.0
+margin_right = 816.0
+margin_bottom = 90.0
+focus_neighbour_top = NodePath("../choice1")
+focus_neighbour_bottom = NodePath("../choice3")
+theme = ExtResource( 2 )
+text = "Test Text"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="choice3" type="Label" parent="gui/dialogue/choices"]
+visible = false
+modulate = Color( 0.431373, 0.27451, 0.247059, 1 )
+margin_top = 92.0
+margin_right = 816.0
+margin_bottom = 108.0
+focus_neighbour_top = NodePath("../choice2")
+theme = ExtResource( 2 )
+text = "Test Text"
+align = 1
+valign = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
