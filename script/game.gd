@@ -74,6 +74,7 @@ func resume():
 func reset():
 	_unpause()
 	player.set_active(false)
+	player_force_stop = false
 	load_scene(first_scene)
 
 
