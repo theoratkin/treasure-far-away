@@ -2,6 +2,8 @@ extends Node2D
 
 
 export var dialogue_index = 1
+export(Color) var interlocutor_color = Color("6e463f")
+export(Color) var player_color = Color("404f6c")
 
 
 onready var dialogue = get_node("/root/root/gui/dialogue")
@@ -76,6 +78,7 @@ func proceed():
 func _ready():
 	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
 	_default_line_spacing = dialogue_text.get_constant("line_spacing")
+	dialogue_text.modulate = interlocutor_color
 	proceed()
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
 	game.connect("on_unpause", self, "_on_unpause")
@@ -139,7 +142,7 @@ func _parse_key(key) -> KeyProps:
 
 func _choice_mode():
 	_choice = true
-	dialogue_text.modulate = Color("404f6c")
+	dialogue_text.modulate = player_color
 	dialogue_text.add_constant_override("line_spacing", _CHOICE_LINE_SPACING)
 	for i in range(_index, len(_keys)):
 		if not "r" in _keys[i]:
@@ -156,7 +159,7 @@ func _choose():
 	_choices.clear()
 	_selected_choice = 0
 	dialogue_text.add_constant_override("line_spacing", _default_line_spacing)
-	dialogue_text.modulate = Color("6e463f")
+	dialogue_text.modulate = interlocutor_color
 
 
 func _update_choices_text():
