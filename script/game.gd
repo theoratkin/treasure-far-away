@@ -2,7 +2,7 @@ extends Node2D
 
 
 export(String,
-	"old_man_dialogue1",
+	"intro",
 	"puzzle1",
 	"puzzle2",
 	"puzzle3",

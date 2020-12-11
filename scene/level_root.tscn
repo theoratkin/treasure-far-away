@@ -76,15 +76,15 @@ region = Rect2( 0, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 7 )
-region = Rect2( 8, 16, 8, 16 )
+region = Rect2( 48, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=10]
 atlas = ExtResource( 7 )
-region = Rect2( 16, 16, 8, 16 )
+region = Rect2( 8, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 7 )
-region = Rect2( 48, 16, 8, 16 )
+region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=12]
 atlas = ExtResource( 7 )
@@ -105,14 +105,14 @@ animations = [ {
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 9 ), SubResource( 10 ) ],
-"loop": true,
-"name": "run",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 11 ) ],
+"frames": [ SubResource( 9 ) ],
 "loop": true,
 "name": "run_jump2",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 10 ), SubResource( 11 ) ],
+"loop": true,
+"name": "run",
 "speed": 5.0
 }, {
 "frames": [ SubResource( 12 ) ],
@@ -144,7 +144,7 @@ tracks/0/keys = {
 
 [node name="root" type="Node2D"]
 script = ExtResource( 4 )
-first_scene = "old_man_dialogue1"
+first_scene = "intro"
 
 [node name="music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 5 )
