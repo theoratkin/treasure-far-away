@@ -45,7 +45,9 @@ func _handle_button(button):
 		get_node("../options").visible = true
 		visible = false
 	if button == "credits":
-		print("Credits!")
+		get_node("../credits").focus()
+		get_node("../credits").visible = true
+		visible = false
 	if button == "go_to_main":
 		last_selected = get_node("buttons/continue")
 		visible = false
