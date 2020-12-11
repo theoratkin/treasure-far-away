@@ -13,6 +13,8 @@ onready var player = get_node("/root/root/player")
 var _default_line_spacing
 const _CHOICE_LINE_SPACING = 20
 
+var dialogue_started = false
+
 var _keys
 var _index = 0
 var _branch = 1
@@ -35,6 +37,7 @@ class KeyProps:
 func start_dialogue():
 	player.can_move = false
 	dialogue.visible = true
+	dialogue_started = true
 
 
 func end_dialogue():
@@ -75,6 +78,8 @@ func _ready():
 
 
 func _process(_delta):
+	if not dialogue_started:
+		return
 	if Input.is_action_just_pressed("ui_accept"):
 		if _choice:
 			_choose()

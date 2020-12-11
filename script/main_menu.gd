@@ -14,6 +14,8 @@ func _ready():
 	focused.grab_focus()
 
 func _process(_delta):
+	if not visible:
+		return
 	if Input.is_action_just_pressed("ui_accept"):
 		_handle_button(get_focus_owner().name)
 
