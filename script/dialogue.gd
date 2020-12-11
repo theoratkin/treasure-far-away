@@ -1,0 +1,168 @@
+extends Node2D
+
+
+export var dialogue_index = 1
+
+
+onready var dialogue = get_node("/root/root/gui/dialogue")
+onready var dialogue_text = dialogue.get_node("text")
+
+onready var player = get_node("/root/root/player")
+
+
+var _default_line_spacing
+const _CHOICE_LINE_SPACING = 20
+
+var _keys
+var _index = 0
+var _branch = 1
+
+# Whether choice mode is on
+var _choice = false
+# Currenlty selected choice
+var _selected_choice = 0
+# Array of current choices
+var _choices = []
+
+
+class KeyProps:
+	var branch
+	var type
+	var goto = 0
+	var gender
+
+
+func start_dialogue():
+	player.can_move = false
+	dialogue.visible = true
+
+
+func end_dialogue():
+	player.can_move = true
+	dialogue.visible = false
+	queue_free()
+
+
+func set_text(key):
+	dialogue_text.text = tr(key)
+
+
+func proceed():
+	if _index == len(_keys):
+		end_dialogue()
+		return
+	var key = _keys[_index]
+	var props = _parse_key(key)
+	# Ignoring dialogue for the opposite gender
+	if props.gender and props.gender != player.gender:
+		_index += 1
+		proceed()
+		return
+	# Entering choice mode
+	if props.type == "r":
+		_choice_mode()
+		return
+	set_text(_keys[_index])
+	_index += 1
+	if props.goto > 0:
+		_goto(props.goto)
+
+
+func _ready():
+	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
+	_default_line_spacing = dialogue_text.get_constant("line_spacing")
+	proceed()
+
+
+func _process(_delta):
+	if Input.is_action_just_pressed("ui_accept"):
+		if _choice:
+			_choose()
+		proceed()
+	if Input.is_action_just_pressed("ui_down"):
+		if _selected_choice + 1 < len(_choices):
+			_selected_choice += 1
+			_update_choices_text()
+	if Input.is_action_just_pressed("ui_up"):
+		if _selected_choice - 1 >= 0:
+			_selected_choice -= 1
+			_update_choices_text()
+
+
+
+func _goto(branch):
+	for i in range(len(_keys)):
+		var props = _parse_key(_keys[i])
+		if props.branch == branch:
+			_index = i
+			break
+
+
+func _parse_key(key) -> KeyProps:
+	var props = KeyProps.new()
+	var split = key.split("_")
+	for s in split:
+		if s[0] == "b":
+			s.erase(0, 1)
+			props.branch = int(s)
+		if s[0] == "c" or s[0] == "r":
+			props.type = s[0]
+		if s[0] == "g":
+			s.erase(0, 1)
+			props.goto = int(s)
+		if s == "m" or s == "f":
+			props.gender = s
+	return props
+
+
+func _choice_mode():
+	_choice = true
+	dialogue_text.modulate = Color("404f6c")
+	dialogue_text.add_constant_override("line_spacing", _CHOICE_LINE_SPACING)
+	for i in range(_index, len(_keys)):
+		if not "r" in _keys[i]:
+			_index = i
+			break
+		_choices.append(_keys[i])
+	_update_choices_text()
+
+
+func _choose():
+	var props = _parse_key(_choices[_selected_choice])
+	_goto(props.goto)
+	_choice = false
+	_choices.clear()
+	_selected_choice = 0
+	dialogue_text.add_constant_override("line_spacing", _default_line_spacing)
+	dialogue_text.modulate = Color("6e463f")
+
+
+func _update_choices_text():
+	var res = ""
+	for i in range(len(_choices)):
+		var format = "%s"
+		if i == _selected_choice:
+			format = "[ %s ]"
+		if len(res) > 0:
+			res += "\n"
+		res += format % tr(_choices[i])
+	set_text(res)
+
+
+func _on_body_entered(body):
+	if "player" in body.get_groups():
+		start_dialogue()
+
+
+func _get_keys_from_loc_file(path, index):
+	var file = File.new()
+	var keys = []
+	file.open(path, file.READ)
+	var i = 0
+	while !file.eof_reached():
+		var csv = file.get_csv_line()
+		if len(csv[0]) != 0 and i != 0 and ("d%d_" % index) in csv[0]:
+			keys.append(csv[0])
+		i += 1
+	file.close()
+	return keys

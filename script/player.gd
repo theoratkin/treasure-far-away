@@ -17,22 +17,25 @@ var startx
 var sprite
 var eyelids
 
+var gender
+
 func _ready():
-	gender(1)
+	set_gender("f")
 	eyelids = get_node("eyelids")
 	blink(true)
 	align_position_to_pixels()
 	startx = position.x
 
 
-func gender(id):
-	if id == 0:
+func set_gender(id):
+	if id == "m":
 		sprite = $guy_sprite
 		$girl_sprite.visible = false
 	else:
 		sprite = $girl_sprite
 		$guy_sprite.visible = false
 	sprite.visible = true
+	gender = id
 
 
 func blink(state):
@@ -52,6 +55,10 @@ func flip(state):
 
 
 func get_input():
+	if not can_move:
+		velocity.x = 0
+		sprite.play("idle")
+		return
 	velocity.x = 0
 	var right = Input.is_action_pressed('right')
 	var left = Input.is_action_pressed('left')
@@ -94,8 +101,6 @@ func get_input():
 
 
 func _physics_process(delta):
-	if not can_move:
-		return
 	velocity.y += gravity * delta
 	get_input()
 	if not snap:

@@ -76,6 +76,11 @@ left={
  ]
 }
 
+[locale]
+
+translations=PoolStringArray( "res://loc/en.en.translation", "res://loc/ru.ru.translation" )
+locale_filter=[ 1, [  ] ]
+
 [rendering]
 
 quality/driver/driver_name="GLES2"

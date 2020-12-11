@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=25 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://script/camera.gd" type="Script" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://audio/omega_sagittarii.ogg" type="AudioStream" id=5]
 [ext_resource path="res://texture/pixel.png" type="Texture" id=6]
 [ext_resource path="res://texture/characters.png" type="Texture" id=7]
+[ext_resource path="res://gui/theme/default.tres" type="Theme" id=8]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -73,15 +74,15 @@ region = Rect2( 0, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 7 )
-region = Rect2( 48, 16, 8, 16 )
+region = Rect2( 8, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=10]
 atlas = ExtResource( 7 )
-region = Rect2( 8, 16, 8, 16 )
+region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 7 )
-region = Rect2( 16, 16, 8, 16 )
+region = Rect2( 48, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=12]
 atlas = ExtResource( 7 )
@@ -102,14 +103,14 @@ animations = [ {
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 9 ) ],
-"loop": true,
-"name": "run_jump2",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 10 ), SubResource( 11 ) ],
+"frames": [ SubResource( 9 ), SubResource( 10 ) ],
 "loop": true,
 "name": "run",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 11 ) ],
+"loop": true,
+"name": "run_jump2",
 "speed": 5.0
 }, {
 "frames": [ SubResource( 12 ) ],
@@ -176,7 +177,7 @@ offset = Vector2( 0, 0.5 )
 [node name="player" type="KinematicBody2D" parent="." groups=[
 "player",
 ]]
-position = Vector2( 40, 96 )
+position = Vector2( 450, 96 )
 z_index = 5
 script = ExtResource( 1 )
 
@@ -203,4 +204,83 @@ texture = ExtResource( 6 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
 anims/eyelid = SubResource( 16 )
+
+[node name="gui" type="CanvasLayer" parent="."]
+
+[node name="dialogue" type="MarginContainer" parent="gui"]
+visible = false
+anchor_right = 1.0
+margin_left = 40.0
+margin_top = 20.0
+margin_right = -40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="background" type="TextureRect" parent="gui/dialogue"]
+modulate = Color( 0.678431, 0.705882, 0.752941, 1 )
+margin_right = 816.0
+margin_bottom = 128.0
+texture = ExtResource( 3 )
+stretch_mode = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="text" type="Label" parent="gui/dialogue"]
+modulate = Color( 0.431373, 0.27451, 0.247059, 1 )
+margin_top = 56.0
+margin_right = 816.0
+margin_bottom = 72.0
+theme = ExtResource( 8 )
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="main_menu" type="MarginContainer" parent="gui"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -56.0
+margin_top = -47.0
+margin_right = 56.0
+margin_bottom = 47.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="buttons" type="VBoxContainer" parent="gui/main_menu"]
+margin_right = 112.0
+margin_bottom = 94.0
+custom_constants/separation = 10
+
+[node name="play" type="Label" parent="gui/main_menu/buttons"]
+margin_right = 112.0
+margin_bottom = 16.0
+theme = ExtResource( 8 )
+text = "Play"
+
+[node name="options" type="Label" parent="gui/main_menu/buttons"]
+margin_top = 26.0
+margin_right = 112.0
+margin_bottom = 42.0
+theme = ExtResource( 8 )
+text = "Options"
+
+[node name="credits" type="Label" parent="gui/main_menu/buttons"]
+margin_top = 52.0
+margin_right = 112.0
+margin_bottom = 68.0
+theme = ExtResource( 8 )
+text = "Credits"
+
+[node name="exit" type="Label" parent="gui/main_menu/buttons"]
+margin_top = 78.0
+margin_right = 112.0
+margin_bottom = 94.0
+theme = ExtResource( 8 )
+text = "Exit"
 [connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]

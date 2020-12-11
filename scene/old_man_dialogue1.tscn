@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
+[ext_resource path="res://script/dialogue.gd" type="Script" id=2]
 [ext_resource path="res://prefab/oak_tree.tscn" type="PackedScene" id=3]
 [ext_resource path="res://texture/characters.png" type="Texture" id=4]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=7]
@@ -21,6 +22,9 @@ animations = [ {
 "speed": 2.0
 } ]
 
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 10, 32 )
+
 [node name="old_man_dialogue1" type="Node2D"]
 position = Vector2( 104, 0 )
 
@@ -38,8 +42,18 @@ tile_data = PoolIntArray( 524274, 536870913, 0, 589810, 536870913, 65536, 655346
 position = Vector2( 496, 96 )
 frames = SubResource( 3 )
 animation = "idle"
+frame = 1
 playing = true
 
 [node name="portal" parent="." instance=ExtResource( 7 )]
 position = Vector2( 1024, 0 )
 level = "puzzle1"
+
+[node name="dialogue_zone" type="Area2D" parent="."]
+position = Vector2( 490, 72 )
+script = ExtResource( 2 )
+dialogue_index = 2
+
+[node name="shape" type="CollisionShape2D" parent="dialogue_zone"]
+shape = SubResource( 4 )
+[connection signal="body_entered" from="dialogue_zone" to="dialogue_zone" method="_on_body_entered"]
