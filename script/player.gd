@@ -20,7 +20,7 @@ var eyelids
 var gender
 
 func _ready():
-	set_gender("m")
+	set_gender("f")
 	eyelids = get_node("eyelids")
 	blink(true)
 	align_position_to_pixels()
@@ -48,8 +48,12 @@ func blink(state):
 	if !state:
 		eyelids.stop()
 		get_node("eyelid").visible = false
+		get_node("eyelid2").visible = false
 	else:
-		eyelids.play("eyelid")
+		if gender == "m":
+			eyelids.play("eyelids")
+		else:
+			eyelids.play("eyelid")
 
 
 func align_position_to_pixels():

@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=2]
+[gd_scene load_steps=34 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://script/camera.gd" type="Script" id=2]
@@ -51,77 +51,61 @@ height = 6.16028
 atlas = ExtResource( 7 )
 region = Rect2( 0, 0, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=17]
-atlas = ExtResource( 7 )
-region = Rect2( 48, 0, 8, 16 )
-
 [sub_resource type="AtlasTexture" id=5]
-atlas = ExtResource( 7 )
-region = Rect2( 8, 0, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=6]
-atlas = ExtResource( 7 )
-region = Rect2( 16, 0, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=18]
-atlas = ExtResource( 7 )
-region = Rect2( 40, 0, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=19]
 atlas = ExtResource( 7 )
 region = Rect2( 24, 0, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=20]
+[sub_resource type="AtlasTexture" id=6]
 atlas = ExtResource( 7 )
 region = Rect2( 32, 0, 8, 16 )
 
-[sub_resource type="SpriteFrames" id=7]
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 7 )
+region = Rect2( 8, 0, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 7 )
+region = Rect2( 16, 0, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 7 )
+region = Rect2( 48, 0, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 7 )
+region = Rect2( 40, 0, 8, 16 )
+
+[sub_resource type="SpriteFrames" id=11]
 animations = [ {
 "frames": [ SubResource( 4 ) ],
 "loop": true,
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 17 ) ],
-"loop": true,
-"name": "run_jump2",
+"frames": [ SubResource( 5 ), SubResource( 6 ) ],
+"loop": false,
+"name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 5 ), SubResource( 6 ) ],
+"frames": [ SubResource( 7 ), SubResource( 8 ) ],
 "loop": true,
 "name": "run",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 18 ) ],
+"frames": [ SubResource( 9 ) ],
+"loop": true,
+"name": "run_jump2",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 10 ) ],
 "loop": true,
 "name": "run_jump1",
 "speed": 5.0
-}, {
-"frames": [ SubResource( 19 ), SubResource( 20 ) ],
-"loop": false,
-"name": "jump",
-"speed": 5.0
 } ]
-
-[sub_resource type="AtlasTexture" id=8]
-atlas = ExtResource( 7 )
-region = Rect2( 0, 16, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=9]
-atlas = ExtResource( 7 )
-region = Rect2( 48, 16, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=10]
-atlas = ExtResource( 7 )
-region = Rect2( 8, 16, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=11]
-atlas = ExtResource( 7 )
-region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=12]
 atlas = ExtResource( 7 )
-region = Rect2( 40, 16, 8, 16 )
+region = Rect2( 0, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=13]
 atlas = ExtResource( 7 )
@@ -131,35 +115,51 @@ region = Rect2( 24, 16, 8, 16 )
 atlas = ExtResource( 7 )
 region = Rect2( 32, 16, 8, 16 )
 
-[sub_resource type="SpriteFrames" id=15]
+[sub_resource type="AtlasTexture" id=15]
+atlas = ExtResource( 7 )
+region = Rect2( 8, 16, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=16]
+atlas = ExtResource( 7 )
+region = Rect2( 16, 16, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=17]
+atlas = ExtResource( 7 )
+region = Rect2( 48, 16, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 7 )
+region = Rect2( 40, 16, 8, 16 )
+
+[sub_resource type="SpriteFrames" id=19]
 animations = [ {
-"frames": [ SubResource( 8 ) ],
-"loop": true,
-"name": "idle",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 9 ) ],
-"loop": true,
-"name": "run_jump2",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 10 ), SubResource( 11 ) ],
-"loop": true,
-"name": "run",
-"speed": 5.0
-}, {
 "frames": [ SubResource( 12 ) ],
 "loop": true,
-"name": "run_jump1",
+"name": "idle",
 "speed": 5.0
 }, {
 "frames": [ SubResource( 13 ), SubResource( 14 ) ],
 "loop": false,
 "name": "jump",
 "speed": 5.0
+}, {
+"frames": [ SubResource( 15 ), SubResource( 16 ) ],
+"loop": true,
+"name": "run",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 17 ) ],
+"loop": true,
+"name": "run_jump2",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 18 ) ],
+"loop": true,
+"name": "run_jump1",
+"speed": 5.0
 } ]
 
-[sub_resource type="Animation" id=16]
+[sub_resource type="Animation" id=20]
 length = 2.7
 loop = true
 tracks/0/type = "value"
@@ -169,6 +169,35 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
+"times": PoolRealArray( 0, 2.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[sub_resource type="Animation" id=21]
+resource_name = "eyelids"
+length = 2.7
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("eyelid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("eyelid2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
 "times": PoolRealArray( 0, 2.5 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
@@ -222,12 +251,12 @@ position = Vector2( -0.5, 2.5 )
 shape = SubResource( 3 )
 
 [node name="guy_sprite" type="AnimatedSprite" parent="player"]
-visible = false
-frames = SubResource( 7 )
-animation = "run_jump2"
+frames = SubResource( 11 )
+animation = "idle"
 
 [node name="girl_sprite" type="AnimatedSprite" parent="player"]
-frames = SubResource( 15 )
+visible = false
+frames = SubResource( 19 )
 animation = "idle"
 
 [node name="eyelid" type="Sprite" parent="player"]
@@ -237,8 +266,16 @@ position = Vector2( 0.5, -1.5 )
 scale = Vector2( 1.01, 1.01 )
 texture = ExtResource( 6 )
 
+[node name="eyelid2" type="Sprite" parent="player"]
+visible = false
+modulate = Color( 0.660156, 0.619074, 0.551849, 1 )
+position = Vector2( -1.5, -1.5 )
+scale = Vector2( 1.01, 1.01 )
+texture = ExtResource( 6 )
+
 [node name="eyelids" type="AnimationPlayer" parent="player"]
-anims/eyelid = SubResource( 16 )
+anims/eyelid = SubResource( 20 )
+anims/eyelids = SubResource( 21 )
 
 [node name="gui" type="CanvasLayer" parent="."]
 
