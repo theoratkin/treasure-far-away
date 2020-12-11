@@ -7,8 +7,12 @@ onready var game = get_node("/root/root")
 var last_selected
 
 func _ready():
-	last_selected = get_node("buttons/play")
-	focus()
+	if name == "main":
+		last_selected = get_node("buttons/play")
+	else:
+		last_selected = get_node("buttons/continue")
+	if visible:
+		focus()
 
 
 func focus():
@@ -27,11 +31,23 @@ func _handle_button(button):
 	if button == "play":
 		visible = false
 		game.play()
+	if button == "continue":
+		visible = false
+		game.resume()
+	if button == "skip":
+		last_selected = get_node("buttons/continue")
 	if button == "options":
 		get_node("../options").focus()
 		get_node("../options").visible = true
 		visible = false
 	if button == "credits":
 		print("Credits!")
+	if button == "go_to_main":
+		last_selected = get_node("buttons/continue")
+		visible = false
+		get_node("../main").visible = true
+		get_node("../main").focus()
+		get_node("../dialogue").visible = false
+		game.reset()
 	if button == "exit":
 		get_tree().quit()

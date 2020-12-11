@@ -3,9 +3,12 @@ keys,en
 language,"English"
 ,
 ui_main_play,"Play"
+ui_main_continue,"Continue"
+ui_main_skip,"Skip puzzle"
 ui_main_options,"Options"
 ui_main_credits,"Credits"
 ui_main_exit,"Exit"
+ui_main_go_to_main,"Main menu"
 ui_options_language,"Language"
 ui_options_music,"Music"
 ui_options_sound,"Sound"

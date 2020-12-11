@@ -36,6 +36,14 @@ func _process(_delta):
 		_handle_button(get_focus_owner().name)
 
 
+func back():
+	var path = "../main"
+	if get_node("/root/root").paused:
+		path = "../pause"
+	get_node(path).focus()
+	get_node(path).visible = true
+	visible = false
+
 func _handle_button(button):
 	if button == "language":
 		_language += 1
@@ -55,6 +63,4 @@ func _handle_button(button):
 			_sound = 0
 		sound_text.set_value("%d%%" % _sound)
 	if button == "back":
-		get_node("../main").focus()
-		get_node("../main").visible = true
-		visible = false
+		back()

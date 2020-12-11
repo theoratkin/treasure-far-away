@@ -7,6 +7,7 @@ export var dialogue_index = 1
 onready var dialogue = get_node("/root/root/gui/dialogue")
 onready var dialogue_text = dialogue.get_node("text")
 
+onready var game = get_node("/root/root")
 onready var player = get_node("/root/root/player")
 
 
@@ -26,6 +27,7 @@ var _selected_choice = 0
 # Array of current choices
 var _choices = []
 
+var ignore_input = false
 
 class KeyProps:
 	var branch
@@ -76,14 +78,24 @@ func _ready():
 	_default_line_spacing = dialogue_text.get_constant("line_spacing")
 	proceed()
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
+	game.connect("on_unpause", self, "_on_unpause")
 
 
 func _on_language_update():
 	set_text(tr(_keys[_index - 1]))
 
 
+func _on_unpause():
+	if dialogue_started:
+		ignore_input = true
+
+
 func _process(_delta):
-	if not dialogue_started:
+	if not dialogue_started or game.paused:
+		return
+	if Input.is_action_just_released("ui_accept"):
+		ignore_input = false
+	elif ignore_input:
 		return
 	if Input.is_action_just_pressed("ui_accept"):
 		if _choice:
@@ -161,6 +173,9 @@ func _update_choices_text():
 
 func _on_body_entered(body):
 	if "player" in body.get_groups():
+		# Dirty workaround, without it the signal is triggered prematurely
+		if player.position.x < 100:
+			return
 		start_dialogue()
 
 

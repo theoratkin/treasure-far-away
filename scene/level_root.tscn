@@ -307,6 +307,72 @@ align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_main_"
 
+[node name="pause" type="MarginContainer" parent="gui"]
+visible = false
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_top = -47.0
+margin_bottom = 47.0
+script = ExtResource( 9 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="buttons" type="VBoxContainer" parent="gui/pause"]
+margin_right = 896.0
+margin_bottom = 94.0
+custom_constants/separation = 10
+
+[node name="continue" type="Label" parent="gui/pause/buttons"]
+margin_right = 896.0
+margin_bottom = 16.0
+focus_neighbour_bottom = NodePath("../skip")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Continue"
+align = 1
+script = ExtResource( 10 )
+loc_prefix = "ui_main_"
+
+[node name="skip" type="Label" parent="gui/pause/buttons"]
+margin_top = 26.0
+margin_right = 896.0
+margin_bottom = 42.0
+focus_neighbour_top = NodePath("../continue")
+focus_neighbour_bottom = NodePath("../options")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Skip puzzle"
+align = 1
+script = ExtResource( 10 )
+loc_prefix = "ui_main_"
+
+[node name="options" type="Label" parent="gui/pause/buttons"]
+margin_top = 52.0
+margin_right = 896.0
+margin_bottom = 68.0
+focus_neighbour_top = NodePath("../skip")
+focus_neighbour_bottom = NodePath("../go_to_main")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Options"
+align = 1
+script = ExtResource( 10 )
+loc_prefix = "ui_main_"
+
+[node name="go_to_main" type="Label" parent="gui/pause/buttons"]
+margin_top = 78.0
+margin_right = 896.0
+margin_bottom = 94.0
+focus_neighbour_top = NodePath("../options")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Main menu"
+align = 1
+script = ExtResource( 10 )
+loc_prefix = "ui_main_"
+
 [node name="options" type="MarginContainer" parent="gui"]
 visible = false
 anchor_top = 0.5
@@ -372,4 +438,12 @@ text = "Back"
 align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_"
+
+[node name="credits" type="MarginContainer" parent="gui"]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
 [connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]
