@@ -1,0 +1,42 @@
+extends Control
+
+
+onready var game = get_node("/root/root")
+
+var scene_to_load
+var ignore_input = false
+
+func _ready():
+	pass
+	
+	
+func focus():
+	get_node("buttons/back").grab_focus()
+	ignore_input = true
+
+func _process(_delta):
+	if not visible:
+		return
+	if Input.is_action_just_released("ui_accept"):
+		ignore_input = false
+	if Input.is_action_just_pressed("ui_accept") and not ignore_input:
+		_handle_button(get_focus_owner().name)
+
+
+func _handle_button(button):
+	if button == "back":
+		get_node("../main").focus()
+		get_node("../main").visible = true
+		visible = false
+		return
+	visible = false
+	game.camera.connect("on_fade_finish", self, "_on_fade_finish")
+	scene_to_load = button
+	game.camera.fade("chapters")
+
+
+func _on_fade_finish(fade_name):
+	if fade_name != "chapters":
+		return
+	game.load_scene(scene_to_load)
+	game.play()

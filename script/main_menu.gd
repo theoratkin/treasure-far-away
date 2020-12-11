@@ -31,6 +31,10 @@ func _handle_button(button):
 	if button == "play":
 		visible = false
 		game.play()
+	if button == "chapter":
+		get_node("../chapters").focus()
+		get_node("../chapters").visible = true
+		visible = false
 	if button == "continue":
 		visible = false
 		game.resume()

@@ -21,11 +21,13 @@ func _body_entered(body):
 		# Dirty workaround, without it the signal is triggered prematurely
 		if _root.player.position.x < 100:
 			return
-		_root.camera.fade()
+		_root.camera.fade("portal")
 		_root.player.can_move = false
 
 
-func _on_fade_finish():
+func _on_fade_finish(fade_name):
+	if fade_name != "portal":
+		return
 	print("Leaving " + get_node("..").name + ", entering " + level)
 	_root.load_scene(level)
 	_root.player.can_move = true
