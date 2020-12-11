@@ -1,5 +1,10 @@
 keys,en
 ,
+ui_main_play,"Play"
+ui_main_options,"Options"
+ui_main_credits,"Credits"
+ui_main_exit,"Exit"
+,
 d1_b1_c1,"Oh hi."
 d1_b1_c2,"How are you doing?"
 d1_b1_r1_g2,"Fine I guess."

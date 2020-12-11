@@ -25,6 +25,12 @@ func _ready():
 	blink(true)
 	align_position_to_pixels()
 	startx = position.x
+	set_active(false)
+
+
+func set_active(state):
+	can_move = state
+	visible = state
 
 
 func set_gender(id):

@@ -20,6 +20,10 @@ func _ready():
 	load_scene(first_scene)
 
 
+func play():
+	player.set_active(true)
+
+
 func load_scene(scene_name):
 	player.position.x = player.startx
 	camera.position.x = player.position.x
