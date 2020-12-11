@@ -1,9 +1,15 @@
 keys,en
 ,
+language,"English"
+,
 ui_main_play,"Play"
 ui_main_options,"Options"
 ui_main_credits,"Credits"
 ui_main_exit,"Exit"
+ui_options_language,"Language"
+ui_options_music,"Music"
+ui_options_sound,"Sound"
+ui_back,"Back"
 ,
 d1_b1_c1,"Oh hi."
 d1_b1_c2,"How are you doing?"

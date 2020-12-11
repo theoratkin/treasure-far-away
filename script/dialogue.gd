@@ -75,6 +75,11 @@ func _ready():
 	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
 	_default_line_spacing = dialogue_text.get_constant("line_spacing")
 	proceed()
+	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
+
+
+func _on_language_update():
+	set_text(tr(_keys[_index - 1]))
 
 
 func _process(_delta):

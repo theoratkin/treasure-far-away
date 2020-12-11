@@ -1,3 +1,23 @@
 keys,ru
-da1,"Хрмф, ну не красивая ли ты молодая девушка?"
-da2,"Что тебя сюда привело? Я тебя раньше не видел"
+,
+language,"Русский"
+,
+ui_main_play,"Играть"
+ui_main_options,"Настройки"
+ui_main_credits,"Создатели"
+ui_main_exit,"Выход"
+ui_options_language,"Язык"
+ui_options_music,"Музыка"
+ui_options_sound,"Звуки"
+ui_back,"Назад"
+,
+d2_b1_c1_f,"Хрмф, ну не красивая ли ты молодая девушка?"
+d2_b1_c1_m,"Хрмф, ну не красивая ли ты молодой человек?"
+d2_b1_c2,"Что тебя сюда привело? Я тебя раньше не видел."
+d2_b1_r1_g2,"Я ищу приключений!"
+d2_b1_r2_g3,"Просто прохожу мимо."
+d2_b2_c1_g4,"Hrmph, adventure you say?"
+d2_b3_c1,"C'mon, you are obviously looking for an adventure."
+d2_b4_c2,"I got an adventure for you."
+d2_b4_c3,"See those mountains far away?"
+d2_b4_c4,"It is said that there's an ancient monastery\nwith a legendary treasure."

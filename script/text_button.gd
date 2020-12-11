@@ -11,6 +11,7 @@ func _ready():
 	update_text()
 	connect("focus_entered", self, "_focus_entered")
 	connect("focus_exited", self, "_focus_exited")
+	get_node("/root/root/gui/options").connect("on_language_update", self, "update_text")
 
 
 func get_text():

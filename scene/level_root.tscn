@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=2]
+[gd_scene load_steps=29 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://script/camera.gd" type="Script" id=2]
@@ -10,6 +10,8 @@
 [ext_resource path="res://gui/theme/default.tres" type="Theme" id=8]
 [ext_resource path="res://script/main_menu.gd" type="Script" id=9]
 [ext_resource path="res://script/text_button.gd" type="Script" id=10]
+[ext_resource path="res://script/options_menu.gd" type="Script" id=11]
+[ext_resource path="res://script/text_option.gd" type="Script" id=12]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -240,7 +242,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="main_menu" type="MarginContainer" parent="gui"]
+[node name="main" type="MarginContainer" parent="gui"]
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
@@ -251,12 +253,12 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="buttons" type="VBoxContainer" parent="gui/main_menu"]
+[node name="buttons" type="VBoxContainer" parent="gui/main"]
 margin_right = 896.0
 margin_bottom = 94.0
 custom_constants/separation = 10
 
-[node name="play" type="Label" parent="gui/main_menu/buttons"]
+[node name="play" type="Label" parent="gui/main/buttons"]
 margin_right = 896.0
 margin_bottom = 16.0
 focus_neighbour_bottom = NodePath("../options")
@@ -267,7 +269,7 @@ align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_main_"
 
-[node name="options" type="Label" parent="gui/main_menu/buttons"]
+[node name="options" type="Label" parent="gui/main/buttons"]
 margin_top = 26.0
 margin_right = 896.0
 margin_bottom = 42.0
@@ -280,7 +282,7 @@ align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_main_"
 
-[node name="credits" type="Label" parent="gui/main_menu/buttons"]
+[node name="credits" type="Label" parent="gui/main/buttons"]
 margin_top = 52.0
 margin_right = 896.0
 margin_bottom = 68.0
@@ -293,7 +295,7 @@ align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_main_"
 
-[node name="exit" type="Label" parent="gui/main_menu/buttons"]
+[node name="exit" type="Label" parent="gui/main/buttons"]
 margin_top = 78.0
 margin_right = 896.0
 margin_bottom = 94.0
@@ -304,4 +306,70 @@ text = "Exit"
 align = 1
 script = ExtResource( 10 )
 loc_prefix = "ui_main_"
+
+[node name="options" type="MarginContainer" parent="gui"]
+visible = false
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_top = -47.0
+margin_bottom = 47.0
+script = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="buttons" type="VBoxContainer" parent="gui/options"]
+margin_right = 896.0
+margin_bottom = 94.0
+custom_constants/separation = 10
+
+[node name="language" type="Label" parent="gui/options/buttons"]
+margin_right = 896.0
+margin_bottom = 16.0
+focus_neighbour_bottom = NodePath("../music")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Language: English"
+align = 1
+script = ExtResource( 12 )
+loc_prefix = "ui_options_"
+
+[node name="music" type="Label" parent="gui/options/buttons"]
+margin_top = 26.0
+margin_right = 896.0
+margin_bottom = 42.0
+focus_neighbour_top = NodePath("../language")
+focus_neighbour_bottom = NodePath("../sound")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Music: 50%"
+align = 1
+script = ExtResource( 12 )
+loc_prefix = "ui_options_"
+
+[node name="sound" type="Label" parent="gui/options/buttons"]
+margin_top = 52.0
+margin_right = 896.0
+margin_bottom = 68.0
+focus_neighbour_top = NodePath("../music")
+focus_neighbour_bottom = NodePath("../back")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Sound: 100%"
+align = 1
+script = ExtResource( 12 )
+loc_prefix = "ui_options_"
+
+[node name="back" type="Label" parent="gui/options/buttons"]
+margin_top = 78.0
+margin_right = 896.0
+margin_bottom = 94.0
+focus_neighbour_top = NodePath("../sound")
+focus_mode = 2
+theme = ExtResource( 8 )
+text = "Back"
+align = 1
+script = ExtResource( 10 )
+loc_prefix = "ui_"
 [connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]
