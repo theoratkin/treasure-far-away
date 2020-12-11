@@ -20,7 +20,7 @@ var eyelids
 var gender
 
 func _ready():
-	set_gender("f")
+	set_gender("m")
 	eyelids = get_node("eyelids")
 	blink(true)
 	align_position_to_pixels()

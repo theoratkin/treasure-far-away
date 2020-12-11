@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=2]
+[gd_scene load_steps=33 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://script/camera.gd" type="Script" id=2]
@@ -51,6 +51,10 @@ height = 6.16028
 atlas = ExtResource( 7 )
 region = Rect2( 0, 0, 8, 16 )
 
+[sub_resource type="AtlasTexture" id=17]
+atlas = ExtResource( 7 )
+region = Rect2( 48, 0, 8, 16 )
+
 [sub_resource type="AtlasTexture" id=5]
 atlas = ExtResource( 7 )
 region = Rect2( 8, 0, 8, 16 )
@@ -59,6 +63,18 @@ region = Rect2( 8, 0, 8, 16 )
 atlas = ExtResource( 7 )
 region = Rect2( 16, 0, 8, 16 )
 
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 7 )
+region = Rect2( 40, 0, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 7 )
+region = Rect2( 24, 0, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=20]
+atlas = ExtResource( 7 )
+region = Rect2( 32, 0, 8, 16 )
+
 [sub_resource type="SpriteFrames" id=7]
 animations = [ {
 "frames": [ SubResource( 4 ) ],
@@ -66,9 +82,24 @@ animations = [ {
 "name": "idle",
 "speed": 5.0
 }, {
+"frames": [ SubResource( 17 ) ],
+"loop": true,
+"name": "run_jump2",
+"speed": 5.0
+}, {
 "frames": [ SubResource( 5 ), SubResource( 6 ) ],
 "loop": true,
 "name": "run",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 18 ) ],
+"loop": true,
+"name": "run_jump1",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 19 ), SubResource( 20 ) ],
+"loop": false,
+"name": "jump",
 "speed": 5.0
 } ]
 
@@ -181,7 +212,7 @@ offset = Vector2( 0, 0.5 )
 [node name="player" type="KinematicBody2D" parent="." groups=[
 "player",
 ]]
-position = Vector2( 40, 96 )
+position = Vector2( 470, 96 )
 z_index = 5
 script = ExtResource( 1 )
 
@@ -193,7 +224,7 @@ shape = SubResource( 3 )
 [node name="guy_sprite" type="AnimatedSprite" parent="player"]
 visible = false
 frames = SubResource( 7 )
-animation = "idle"
+animation = "run_jump2"
 
 [node name="girl_sprite" type="AnimatedSprite" parent="player"]
 frames = SubResource( 15 )
