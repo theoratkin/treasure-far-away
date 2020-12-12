@@ -44,14 +44,19 @@ func back():
 	get_node(path).visible = true
 	visible = false
 
+
+func set_language(lang):
+	_language = LANGUAGES.bsearch(lang)
+	TranslationServer.set_locale(lang)
+	language_text.set_value(tr("language"))
+	emit_signal("on_language_update")
+
 func _handle_button(button):
 	if button == "language":
 		_language += 1
 		if _language == len(LANGUAGES):
 			_language = 0
-		TranslationServer.set_locale(LANGUAGES[_language])
-		language_text.set_value(tr("language"))
-		emit_signal("on_language_update")
+		set_language(LANGUAGES[_language])
 	if button == "music":
 		_music += 10
 		if _music > 100:

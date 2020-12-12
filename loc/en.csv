@@ -2,6 +2,8 @@ keys,en
 ,
 language,"English"
 ,
+ui_lang_en,"English"
+ui_lang_ru,"Русский"
 ui_main_play,"Play"
 ui_main_chapter,"Chapter"
 ui_main_continue,"Continue"
