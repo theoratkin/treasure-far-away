@@ -497,6 +497,7 @@ focus_mode = 2
 theme = ExtResource( 2 )
 text = "Play"
 align = 1
+percent_visible = -0.25
 script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 

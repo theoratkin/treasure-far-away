@@ -13,6 +13,9 @@ export(Color) var player_color = Color("404f6c")
 export var fullscreen = false
 
 
+const PRINTING_SPEED = 20
+
+
 onready var dialogue = get_node("/root/root/gui/dialogue")
 onready var dialogue_text = dialogue.get_node("text")
 onready var dialogue_choices = dialogue.get_node("choices")
@@ -33,6 +36,8 @@ var _choice = false
 var _selected_choice = 0
 # Array of current choices
 var _choices = []
+
+var _visible_characters = 0
 
 var ignore_input = false
 var _end_keyword = false
@@ -108,6 +113,8 @@ func proceed():
 	emit_signal("on_dialogue_proceed", key)
 	if "END" in key:
 		_end_keyword = true
+	_visible_characters = 0
+	dialogue_text.visible_characters = 0
 
 
 func _ready():
@@ -128,14 +135,22 @@ func _on_unpause():
 		ignore_input = true
 
 
-func _process(_delta):
+func _process(delta):
 	if not dialogue_started or game.paused:
 		return
+	var total = dialogue_text.get_total_character_count()
+	if dialogue_text.visible_characters < total:
+		_visible_characters += delta * PRINTING_SPEED
+		dialogue_text.visible_characters = _visible_characters
 	if Input.is_action_just_released("ui_accept"):
 		ignore_input = false
 	elif ignore_input:
 		return
 	if Input.is_action_just_pressed("ui_accept"):
+		var v = dialogue_text.visible_characters
+		if v < total:
+			dialogue_text.visible_characters = total
+			return
 		if _choice:
 			_choose()
 		proceed()
