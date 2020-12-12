@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://texture/parallax_mountains_1.png" type="Texture" id=1]
+
+[node name="mountains" type="ParallaxLayer"]
+z_index = -90
+motion_scale = Vector2( 0.05, 1 )
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( -1100, 52 )
+texture = ExtResource( 1 )
+offset = Vector2( 1024, 0 )
+region_rect = Rect2( 0, 0, 3000, 104 )

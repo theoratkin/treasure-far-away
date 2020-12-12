@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/tree_monastery_trunk.png" type="Texture" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://texture/door.png" type="Texture" id=5]
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=6]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=7]
+[ext_resource path="res://prefab/parallax_mountains2.tscn" type="PackedScene" id=8]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 5 )
@@ -40,6 +41,11 @@ animations = [ {
 extents = Vector2( 1, 16 )
 
 [node name="monastery" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+
+[node name="mountains" parent="ParallaxBackground" instance=ExtResource( 8 )]
 
 [node name="tree3" type="Sprite" parent="."]
 position = Vector2( 880, 72 )

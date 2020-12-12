@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://prefab/oak_tree.tscn" type="PackedScene" id=1]
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=2]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=3]
 [ext_resource path="res://texture/characters.png" type="Texture" id=4]
 [ext_resource path="res://tiles.tres" type="TileSet" id=5]
+[ext_resource path="res://prefab/parallax_bushes2.tscn" type="PackedScene" id=6]
+[ext_resource path="res://prefab/parallax_bushes1.tscn" type="PackedScene" id=7]
+[ext_resource path="res://prefab/parallax_mountains.tscn" type="PackedScene" id=8]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 4 )
@@ -23,6 +26,18 @@ animations = [ {
 } ]
 
 [node name="intro" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+
+[node name="mountains" parent="ParallaxBackground" instance=ExtResource( 8 )]
+
+[node name="Sprite" parent="ParallaxBackground/mountains" index="0"]
+position = Vector2( -1000, 52 )
+
+[node name="bushes2" parent="ParallaxBackground" instance=ExtResource( 6 )]
+
+[node name="bushes1" parent="ParallaxBackground" instance=ExtResource( 7 )]
 
 [node name="oak_tree" parent="." instance=ExtResource( 1 )]
 position = Vector2( 616, 72 )
@@ -49,3 +64,7 @@ level = "puzzle1"
 position = Vector2( 594, 72 )
 
 [node name="end_timer" type="Timer" parent="."]
+
+[editable path="ParallaxBackground/mountains"]
+
+[editable path="ParallaxBackground/bushes2"]

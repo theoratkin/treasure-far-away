@@ -245,6 +245,16 @@ tracks/0/keys = {
 script = ExtResource( 6 )
 first_scene = "intro"
 
+[node name="background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="background" type="Sprite" parent="background"]
+modulate = Color( 0.545098, 0.611765, 0.694118, 1 )
+position = Vector2( 444, 256 )
+scale = Vector2( 10, 4 )
+z_index = -100
+texture = ExtResource( 12 )
+
 [node name="music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 11 )
 
@@ -256,12 +266,6 @@ zoom = Vector2( 0.25, 0.25 )
 limit_left = 0
 smoothing_enabled = true
 script = ExtResource( 3 )
-
-[node name="background" type="Sprite" parent="camera"]
-modulate = Color( 0.545098, 0.611765, 0.694118, 1 )
-position = Vector2( 72, 64 )
-scale = Vector2( 5, 1 )
-texture = ExtResource( 12 )
 
 [node name="fade" type="AnimationPlayer" parent="camera"]
 anims/fadein = SubResource( 1 )

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=2]
@@ -6,8 +6,20 @@
 [ext_resource path="res://texture/platform_sand.png" type="Texture" id=4]
 [ext_resource path="res://texture/wall_sand.png" type="Texture" id=5]
 [ext_resource path="res://prefab/platform_pillar.tscn" type="PackedScene" id=6]
+[ext_resource path="res://prefab/parallax_bushes2.tscn" type="PackedScene" id=7]
+[ext_resource path="res://prefab/parallax_bushes1.tscn" type="PackedScene" id=8]
+[ext_resource path="res://prefab/parallax_mountains.tscn" type="PackedScene" id=9]
 
 [node name="puzzle1" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+
+[node name="mountains" parent="ParallaxBackground" instance=ExtResource( 9 )]
+
+[node name="bushes2" parent="ParallaxBackground" instance=ExtResource( 7 )]
+
+[node name="bushes1" parent="ParallaxBackground" instance=ExtResource( 8 )]
 
 [node name="puzzle1" parent="." instance=ExtResource( 3 )]
 position = Vector2( 512, 104 )

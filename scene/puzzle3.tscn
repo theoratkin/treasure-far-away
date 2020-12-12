@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://prefab/puzzle_pillar.tscn" type="PackedScene" id=2]
@@ -7,8 +7,22 @@
 [ext_resource path="res://texture/platform_snow.png" type="Texture" id=5]
 [ext_resource path="res://prefab/pressure_plate.tscn" type="PackedScene" id=6]
 [ext_resource path="res://texture/wall_snow.png" type="Texture" id=7]
+[ext_resource path="res://prefab/parallax_mountains2.tscn" type="PackedScene" id=8]
+[ext_resource path="res://texture/background_night.png" type="Texture" id=10]
 
 [node name="puzzle3" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.04, 1 )
+
+[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2( 1240, 0 )
+texture = ExtResource( 10 )
+
+[node name="mountains" parent="ParallaxBackground" instance=ExtResource( 8 )]
 
 [node name="puzzle1" parent="." instance=ExtResource( 2 )]
 position = Vector2( 512, 104 )
@@ -17,11 +31,11 @@ position = Vector2( 512, 104 )
 position = Vector2( 128, -80 )
 texture = ExtResource( 7 )
 
-[node name="dustr" parent="puzzle1/wall/StaticBody2D" index="2"]
-frame = 0
+[node name="dustr" parent="puzzle1/wall" index="2"]
+frame = 3
 
-[node name="dustl" parent="puzzle1/wall/StaticBody2D" index="3"]
-frame = 0
+[node name="dustl" parent="puzzle1/wall" index="3"]
+frame = 3
 
 [node name="camera_snap" parent="puzzle1" index="2"]
 position = Vector2( 64, 32 )
@@ -44,11 +58,11 @@ position = Vector2( 1024, 104 )
 position = Vector2( 128, -80 )
 texture = ExtResource( 7 )
 
-[node name="dustr" parent="puzzle2/wall/StaticBody2D" index="2"]
-frame = 0
+[node name="dustr" parent="puzzle2/wall" index="2"]
+frame = 3
 
-[node name="dustl" parent="puzzle2/wall/StaticBody2D" index="3"]
-frame = 0
+[node name="dustl" parent="puzzle2/wall" index="3"]
+frame = 3
 
 [node name="camera_snap" parent="puzzle2" index="2"]
 position = Vector2( 64, 32 )
@@ -71,11 +85,11 @@ position = Vector2( 1536, 104 )
 position = Vector2( 128, -80 )
 texture = ExtResource( 7 )
 
-[node name="dustr" parent="puzzle3/wall/StaticBody2D" index="2"]
-frame = 0
+[node name="dustr" parent="puzzle3/wall" index="2"]
+frame = 3
 
-[node name="dustl" parent="puzzle3/wall/StaticBody2D" index="3"]
-frame = 0
+[node name="dustl" parent="puzzle3/wall" index="3"]
+frame = 3
 
 [node name="camera_snap" parent="puzzle3" index="2"]
 position = Vector2( 64, 32 )
@@ -102,11 +116,11 @@ position = Vector2( 2048, 104 )
 position = Vector2( 64, -88 )
 texture = ExtResource( 7 )
 
-[node name="dustr" parent="puzzle4/wall/StaticBody2D" index="2"]
-frame = 0
+[node name="dustr" parent="puzzle4/wall" index="2"]
+frame = 3
 
-[node name="dustl" parent="puzzle4/wall/StaticBody2D" index="3"]
-frame = 0
+[node name="dustl" parent="puzzle4/wall" index="3"]
+frame = 3
 
 [node name="platform1" parent="puzzle4" instance=ExtResource( 4 )]
 position = Vector2( 32, -8 )
@@ -131,6 +145,8 @@ __meta__ = {
 [node name="portal" parent="." instance=ExtResource( 3 )]
 position = Vector2( 2560, 0 )
 level = "monastery"
+
+[editable path="ParallaxBackground/mountains"]
 
 [editable path="puzzle1"]
 
