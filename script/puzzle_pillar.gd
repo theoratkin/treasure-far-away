@@ -58,3 +58,7 @@ func _trigger_all_pillars(_platform):
 	pillar_reset.elevate()
 	for pillar in pillars:
 		_trigger_pillar(pillar)
+
+
+func _on_Area2D_body_exited(body):
+	pass # Replace with function body.

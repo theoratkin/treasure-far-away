@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://script/puzzle_pillar.gd" type="Script" id=1]
 [ext_resource path="res://prefab/camera_snap.tscn" type="PackedScene" id=2]
@@ -6,9 +6,37 @@
 [ext_resource path="res://texture/platform_grass_red.png" type="Texture" id=4]
 [ext_resource path="res://texture/platform_grass.png" type="Texture" id=5]
 [ext_resource path="res://script/wall.gd" type="Script" id=6]
+[ext_resource path="res://texture/dust1.png" type="Texture" id=7]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 48 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 8, 1 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 7 )
+region = Rect2( 0, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 7 )
+region = Rect2( 8, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 7 )
+region = Rect2( 16, 0, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 7 )
+region = Rect2( 24, 0, 8, 8 )
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [ SubResource( 3 ), SubResource( 4 ), SubResource( 5 ), SubResource( 6 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [node name="puzzle" type="Node2D"]
 position = Vector2( 0, 104 )
@@ -33,5 +61,28 @@ position = Vector2( 0, 48 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall/StaticBody2D"]
 shape = SubResource( 1 )
 
+[node name="Area2D" type="Area2D" parent="wall"]
+position = Vector2( 0, -1 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall/Area2D"]
+shape = SubResource( 2 )
+
+[node name="dustr" type="AnimatedSprite" parent="wall"]
+visible = false
+position = Vector2( 12, 52 )
+frames = SubResource( 7 )
+frame = 1
+playing = true
+
+[node name="dustl" type="AnimatedSprite" parent="wall"]
+visible = false
+position = Vector2( -12, 52 )
+frames = SubResource( 7 )
+frame = 1
+playing = true
+flip_h = true
+
 [node name="camera_snap" parent="." instance=ExtResource( 2 )]
 position = Vector2( 32, 32 )
+[connection signal="body_entered" from="wall/Area2D" to="wall" method="_on_Area2D_body_entered"]
+[connection signal="body_exited" from="wall/Area2D" to="." method="_on_Area2D_body_exited"]
