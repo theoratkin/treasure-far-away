@@ -555,11 +555,14 @@ script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="language" type="MarginContainer" parent="gui"]
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-margin_top = -47.0
-margin_bottom = 47.0
+margin_left = -448.0
+margin_top = -132.0
+margin_right = 448.0
+margin_bottom = 53.0
 script = ExtResource( 15 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -567,14 +570,28 @@ __meta__ = {
 
 [node name="buttons" type="VBoxContainer" parent="gui/language"]
 margin_right = 896.0
-margin_bottom = 94.0
+margin_bottom = 185.0
 custom_constants/separation = 10
 alignment = 1
 
-[node name="en" type="Label" parent="gui/language/buttons"]
-margin_top = 26.0
+[node name="choose" type="Label" parent="gui/language/buttons"]
+margin_top = 39.0
 margin_right = 896.0
-margin_bottom = 42.0
+margin_bottom = 93.0
+focus_neighbour_bottom = NodePath("../ru")
+focus_mode = 2
+theme = ExtResource( 2 )
+text = "Choose game language
+(Can be later changed in settings)
+"
+align = 1
+script = ExtResource( 9 )
+loc_prefix = "ui_lang_"
+
+[node name="en" type="Label" parent="gui/language/buttons"]
+margin_top = 103.0
+margin_right = 896.0
+margin_bottom = 119.0
 focus_neighbour_bottom = NodePath("../ru")
 focus_mode = 2
 theme = ExtResource( 2 )
@@ -584,9 +601,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_lang_"
 
 [node name="ru" type="Label" parent="gui/language/buttons"]
-margin_top = 52.0
+margin_top = 129.0
 margin_right = 896.0
-margin_bottom = 68.0
+margin_bottom = 145.0
 focus_neighbour_top = NodePath("../en")
 focus_mode = 2
 theme = ExtResource( 2 )

@@ -4,6 +4,7 @@ language,"Русский"
 ,
 ui_lang_en,"English"
 ui_lang_ru,"Русский"
+ui_lang_choose,"Выберите язык игры\n(Можно позже изменить в настройках)\n"
 ui_main_play,"Играть"
 ui_main_chapter,"Глава"
 ui_main_continue,"Продолжить"
