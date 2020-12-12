@@ -78,7 +78,7 @@ func _unpause():
 func play():
 	#player.set_active(true)
 	_unpause()
-	get_node("preface").start_dialogue()
+	camera.fadein("preface", false)
 
 
 func start():
@@ -114,6 +114,7 @@ func load_scene(scene_name):
 
 func _on_dialogue_end(index):
 	if index == 1:
+		camera.fadeout()
 		player.set_active(true)
 	if index == 3:
 		get_node("monastery/door").play("open")
@@ -125,8 +126,10 @@ func _on_dialogue_end(index):
 		get_node("monastery/monks/guide1").walk(860)
 		get_node("monastery/monks/guide2").walk(860)
 	if index == 5:
-		get_node("epilogue" + str(_game_ending)).start_dialogue()
+		player.can_move = false
+		camera.fadein("epilogue")
 	if index == 6 or index == 7:
+		camera.fadeout()
 		_ending_scene()
 
 
@@ -146,10 +149,7 @@ func _ending_scene():
 
 
 func _end():
-	get_node("gui/end").visible = true
-	get_node("gui/end").focus(false)
-	get_node("gui/main").last_selected = get_node("gui/main/buttons/play")
-	reset()
+	camera.fadein("end")
 
 
 func _on_monk_stop():
@@ -183,3 +183,15 @@ func _on_dialogue_proceed(key):
 	if key == "d5_b6_c2":
 		get_node("treasury/monks/guide1").jump(false)
 		get_node("treasury/monks/guide2").jump(false)
+
+
+func _on_camera_fade_finish(name):
+	if name == "preface":
+		get_node("preface").start_dialogue()
+	if name == "epilogue":
+		get_node("epilogue" + str(_game_ending)).start_dialogue()
+	if name == "end":
+		get_node("gui/end").visible = true
+		get_node("gui/end").focus(false)
+		get_node("gui/main").last_selected = get_node("gui/main/buttons/play")
+		reset()

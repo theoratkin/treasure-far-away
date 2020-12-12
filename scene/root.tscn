@@ -832,4 +832,5 @@ text = "Back"
 align = 1
 script = ExtResource( 9 )
 loc_prefix = "ui_"
+[connection signal="on_fade_finish" from="camera" to="." method="_on_camera_fade_finish"]
 [connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]
