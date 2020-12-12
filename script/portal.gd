@@ -21,7 +21,7 @@ func _body_entered(body):
 		# Dirty workaround, without it the signal is triggered prematurely
 		if _root.player.position.x < 100:
 			return
-		_root.camera.fade("portal")
+		_root.camera.fadein("portal")
 		_root.player.can_move = false
 
 

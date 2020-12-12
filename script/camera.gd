@@ -10,19 +10,26 @@ onready var _fade = get_node("fade")
 
 
 var _fade_name
+var _fadeout_automatically
 
 
 func _process(_delta):
 	position.x = player.position.x
 
 
-func fade(name):
+func fadein(name, fadeout_automatically = true):
 	_fade.play("fadein")
 	_fade_name = name
+	_fadeout_automatically = fadeout_automatically
+
+
+func fadeout():
+	_fade.play("fadeout")
 
 
 func _on_fade_animation_finished(anim_name):
 	if not anim_name == "fadein":
 		return
 	emit_signal("on_fade_finish", _fade_name)
-	_fade.play("fadeout")
+	if _fadeout_automatically:
+		_fade.play("fadeout")

@@ -35,7 +35,7 @@ func _handle_button(button):
 		game.camera.connect("on_fade_finish", self, "_on_fade_finish")
 		_fade_signal_connected = true
 	scene_to_load = button
-	game.camera.fade("chapters")
+	game.camera.fadein("chapters")
 
 
 func _on_fade_finish(fade_name):
