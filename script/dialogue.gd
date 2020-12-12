@@ -1,13 +1,16 @@
-extends Node2D
+extends Area2D
 
 
 signal on_dialogue_end
+signal on_choice
 signal on_dialogue_proceed
 
 
 export var dialogue_index = 1
+export(Color) var background_color = Color("adb4c0")
 export(Color) var interlocutor_color = Color("6e463f")
 export(Color) var player_color = Color("404f6c")
+export var fullscreen = false
 
 
 onready var dialogue = get_node("/root/root/gui/dialogue")
@@ -17,9 +20,6 @@ onready var dialogue_choices = dialogue.get_node("choices")
 onready var game = get_node("/root/root")
 onready var player = get_node("/root/root/player")
 
-
-var _default_line_spacing
-const _CHOICE_LINE_SPACING = 20
 
 var dialogue_started = false
 
@@ -45,9 +45,26 @@ class KeyProps:
 
 
 func start_dialogue():
+	# Setting colors
+	dialogue.get_node("background").modulate = background_color
+	dialogue_text.modulate = interlocutor_color
+	for i in range(dialogue_choices.get_child_count()):
+		dialogue_choices.get_child(i).modulate = player_color
+	# Fullscreen
+	if fullscreen:
+		dialogue.anchor_bottom = 1
+		dialogue.margin_left = 0
+		dialogue.margin_right = 0
+		dialogue.margin_top = 0
+	else:
+		dialogue.anchor_bottom = 0
+		dialogue.margin_left = 40
+		dialogue.margin_right = -40
+		dialogue.margin_top = 20
 	player.can_move = false
 	dialogue.visible = true
 	dialogue_started = true
+	_index = 0
 	proceed()
 
 
@@ -55,7 +72,7 @@ func end_dialogue():
 	player.can_move = true
 	dialogue.visible = false
 	emit_signal("on_dialogue_end", dialogue_index)
-	queue_free()
+	monitoring = false
 
 
 func set_text(key):
@@ -88,13 +105,10 @@ func proceed():
 
 func _ready():
 	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
-	_default_line_spacing = dialogue_text.get_constant("line_spacing")
-	dialogue_text.modulate = interlocutor_color
-	for i in range(dialogue_choices.get_child_count()):
-		dialogue_choices.get_child(i).modulate = player_color
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
 	connect("on_dialogue_end", game, "_on_dialogue_end")
 	connect("on_dialogue_proceed", game, "_on_dialogue_proceed")
+	connect("on_choice", game, "_on_dialogue_choice")
 	game.connect("on_unpause", self, "_on_unpause")
 
 
@@ -169,13 +183,15 @@ func _choice_mode():
 
 
 func _choose():
-	var props = _parse_key(_choices[_selected_choice])
+	var key = _choices[_selected_choice]
+	var props = _parse_key(key)
 	_goto(props.goto)
 	_choice = false
 	_choices.clear()
 	_selected_choice = 0
 	dialogue_text.visible = true
 	dialogue_choices.visible = false
+	emit_signal("on_choice", key)
 
 
 func _update_choices_text():

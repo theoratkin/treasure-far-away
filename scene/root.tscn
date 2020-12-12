@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=2]
+[gd_scene load_steps=36 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://gui/theme/default.tres" type="Theme" id=2]
@@ -13,6 +13,7 @@
 [ext_resource path="res://audio/omega_sagittarii.ogg" type="AudioStream" id=11]
 [ext_resource path="res://texture/background.png" type="Texture" id=12]
 [ext_resource path="res://script/chapter_menu.gd" type="Script" id=13]
+[ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=14]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -277,6 +278,14 @@ texture = ExtResource( 4 )
 [node name="eyelids" type="AnimationPlayer" parent="player"]
 anims/eyelid = SubResource( 20 )
 anims/eyelids = SubResource( 21 )
+
+[node name="preface" parent="." instance=ExtResource( 14 )]
+position = Vector2( -60.1292, -62.3503 )
+dialogue_index = 1
+background_color = Color( 0.0313726, 0.0313726, 0.0313726, 1 )
+interlocutor_color = Color( 1, 1, 1, 1 )
+player_color = Color( 0.462745, 0.568627, 0.768627, 1 )
+fullscreen = true
 
 [node name="gui" type="CanvasLayer" parent="."]
 

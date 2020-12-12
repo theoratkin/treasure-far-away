@@ -61,7 +61,8 @@ func _unpause():
 
 
 func play():
-	player.set_active(true)
+	#player.set_active(true)
+	get_node("preface").start_dialogue()
 	_unpause()
 
 
@@ -91,6 +92,8 @@ func load_scene(scene_name):
 
 
 func _on_dialogue_end(index):
+	if index == 1:
+		player.set_active(true)
 	if index == 3:
 		get_node("monastery/door").play("open")
 		get_node("monastery/monks/guard1").play("point")
@@ -107,6 +110,13 @@ func _on_monk_stop():
 	player_force_stop = false
 	get_node("monastery/monks/guide1").queue_free()
 	get_node("monastery/monks/guide2").queue_free()
+
+
+func _on_dialogue_choice(key):
+	if key == "d1_b4_r1_g5":
+		player.set_gender("f")
+	if key == "d1_b4_r2_g6":
+		player.set_gender("m")
 
 
 func _on_dialogue_proceed(key):
