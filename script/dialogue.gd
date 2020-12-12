@@ -77,6 +77,7 @@ func start_dialogue():
 func end_dialogue():
 	player.can_move = true
 	dialogue.visible = false
+	dialogue_started = false
 	emit_signal("on_dialogue_end", dialogue_index)
 	monitoring = false
 
