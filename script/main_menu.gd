@@ -22,6 +22,12 @@ func _ready():
 func focus(ignore_input = false):
 	last_selected.grab_focus()
 	self.ignore_input = ignore_input
+	if name == "pause":
+		if game.camera.follow_object != game.player and \
+			!game.camera.follow_object.get_node("..").skipped:
+				get_node("buttons/skip").visible = true
+		else:
+			get_node("buttons/skip").visible = false
 
 
 func _process(_delta):
@@ -47,6 +53,8 @@ func _handle_button(button):
 		game.resume()
 	if button == "skip":
 		last_selected = get_node("buttons/continue")
+		game.camera.follow_object.get_node("..").skip()
+		_handle_button("continue")
 	if button == "options":
 		get_node("../options").focus()
 		get_node("../options").visible = true

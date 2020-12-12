@@ -7,6 +7,8 @@ onready var skip_button = get_node("/root/root/gui/pause/buttons/skip")
 var pillars = []
 var pillar_reset
 
+var skipped = false
+
 func _ready():
 	for child in get_children():
 		if "platform" in child.get_groups():
@@ -20,6 +22,10 @@ func _ready():
 				child.connect("on_platform_land", self, "reset")
 			elif "trigger" in child.name:
 				child.connect("on_enter", self, "_trigger_all_pillars")
+
+func skip():
+	get_node("wall").takedown()
+	skipped = true
 
 func reset(_platform):
 	pillar_reset.bury()
