@@ -41,7 +41,7 @@ func _handle_button(button):
 func _on_fade_finish(fade_name):
 	if fade_name != "chapters":
 		return
-	game.load_scene(scene_to_load)
+	game.load_scene(scene_to_load, true)
 	if scene_to_load == "intro":
 		game.play()
 	else:

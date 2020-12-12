@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=2]
+[gd_scene load_steps=41 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://gui/theme/default.tres" type="Theme" id=2]
@@ -15,6 +15,7 @@
 [ext_resource path="res://script/chapter_menu.gd" type="Script" id=13]
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=14]
 [ext_resource path="res://script/language_menu.gd" type="Script" id=15]
+[ext_resource path="res://script/chapter_name.gd" type="Script" id=16]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -64,25 +65,25 @@ region = Rect2( 16, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=7]
 atlas = ExtResource( 8 )
-region = Rect2( 48, 0, 8, 16 )
+region = Rect2( 24, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 8 )
-region = Rect2( 40, 0, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=22]
-atlas = ExtResource( 8 )
-region = Rect2( 32, 112, 8, 16 )
+region = Rect2( 32, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 8 )
-region = Rect2( 24, 0, 8, 16 )
+region = Rect2( 40, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=10]
 atlas = ExtResource( 8 )
-region = Rect2( 32, 0, 8, 16 )
+region = Rect2( 32, 112, 8, 16 )
 
-[sub_resource type="SpriteFrames" id=11]
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 8 )
+region = Rect2( 48, 0, 8, 16 )
+
+[sub_resource type="SpriteFrames" id=12]
 animations = [ {
 "frames": [ SubResource( 4 ) ],
 "loop": true,
@@ -94,93 +95,93 @@ animations = [ {
 "name": "run",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 7 ) ],
-"loop": true,
-"name": "run_jump2",
+"frames": [ SubResource( 7 ), SubResource( 8 ) ],
+"loop": false,
+"name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 8 ) ],
+"frames": [ SubResource( 9 ) ],
 "loop": true,
 "name": "run_jump1",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 22 ) ],
+"frames": [ SubResource( 10 ) ],
 "loop": true,
 "name": "old",
 "speed": 2.0
 }, {
-"frames": [ SubResource( 9 ), SubResource( 10 ) ],
-"loop": false,
-"name": "jump",
+"frames": [ SubResource( 11 ) ],
+"loop": true,
+"name": "run_jump2",
 "speed": 5.0
 } ]
 
-[sub_resource type="AtlasTexture" id=12]
+[sub_resource type="AtlasTexture" id=13]
 atlas = ExtResource( 8 )
 region = Rect2( 0, 16, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=13]
+[sub_resource type="AtlasTexture" id=14]
 atlas = ExtResource( 8 )
 region = Rect2( 8, 16, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=14]
+[sub_resource type="AtlasTexture" id=15]
 atlas = ExtResource( 8 )
 region = Rect2( 16, 16, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=15]
-atlas = ExtResource( 8 )
-region = Rect2( 48, 16, 8, 16 )
-
 [sub_resource type="AtlasTexture" id=16]
-atlas = ExtResource( 8 )
-region = Rect2( 40, 16, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=24]
-atlas = ExtResource( 8 )
-region = Rect2( 16, 112, 8, 16 )
-
-[sub_resource type="AtlasTexture" id=17]
 atlas = ExtResource( 8 )
 region = Rect2( 24, 16, 8, 16 )
 
-[sub_resource type="AtlasTexture" id=18]
+[sub_resource type="AtlasTexture" id=17]
 atlas = ExtResource( 8 )
 region = Rect2( 32, 16, 8, 16 )
 
-[sub_resource type="SpriteFrames" id=19]
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 8 )
+region = Rect2( 40, 16, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 8 )
+region = Rect2( 16, 112, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=20]
+atlas = ExtResource( 8 )
+region = Rect2( 48, 16, 8, 16 )
+
+[sub_resource type="SpriteFrames" id=21]
 animations = [ {
-"frames": [ SubResource( 12 ) ],
+"frames": [ SubResource( 13 ) ],
 "loop": true,
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 13 ), SubResource( 14 ) ],
+"frames": [ SubResource( 14 ), SubResource( 15 ) ],
 "loop": true,
 "name": "run",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 15 ) ],
-"loop": true,
-"name": "run_jump2",
+"frames": [ SubResource( 16 ), SubResource( 17 ) ],
+"loop": false,
+"name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 16 ) ],
+"frames": [ SubResource( 18 ) ],
 "loop": true,
 "name": "run_jump1",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 24 ) ],
+"frames": [ SubResource( 19 ) ],
 "loop": true,
 "name": "old",
 "speed": 2.0
 }, {
-"frames": [ SubResource( 17 ), SubResource( 18 ) ],
-"loop": false,
-"name": "jump",
+"frames": [ SubResource( 20 ) ],
+"loop": true,
+"name": "run_jump2",
 "speed": 5.0
 } ]
 
-[sub_resource type="Animation" id=20]
+[sub_resource type="Animation" id=22]
 length = 2.7
 loop = true
 tracks/0/type = "value"
@@ -196,8 +197,7 @@ tracks/0/keys = {
 "values": [ false, true ]
 }
 
-[sub_resource type="Animation" id=21]
-resource_name = "eyelids"
+[sub_resource type="Animation" id=23]
 length = 2.7
 loop = true
 tracks/0/type = "value"
@@ -223,6 +223,22 @@ tracks/1/keys = {
 "transitions": PoolRealArray( 1, 1 ),
 "update": 1,
 "values": [ false, true ]
+}
+
+[sub_resource type="Animation" id=24]
+resource_name = "fade"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("text:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2, 3, 5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
 }
 
 [node name="root" type="Node2D"]
@@ -273,11 +289,11 @@ shape = SubResource( 3 )
 
 [node name="guy_sprite" type="AnimatedSprite" parent="player"]
 visible = false
-frames = SubResource( 11 )
+frames = SubResource( 12 )
 animation = "idle"
 
 [node name="girl_sprite" type="AnimatedSprite" parent="player"]
-frames = SubResource( 19 )
+frames = SubResource( 21 )
 animation = "idle"
 
 [node name="eyelid" type="Sprite" parent="player"]
@@ -295,8 +311,8 @@ scale = Vector2( 1.01, 1.01 )
 texture = ExtResource( 4 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
-anims/eyelid = SubResource( 20 )
-anims/eyelids = SubResource( 21 )
+anims/eyelid = SubResource( 22 )
+anims/eyelids = SubResource( 23 )
 
 [node name="preface" parent="." instance=ExtResource( 14 )]
 position = Vector2( -60.1292, -62.3503 )
@@ -499,7 +515,6 @@ focus_mode = 2
 theme = ExtResource( 2 )
 text = "Play"
 align = 1
-percent_visible = -0.25
 script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
@@ -721,6 +736,28 @@ align = 1
 script = ExtResource( 9 )
 loc_prefix = "ui_"
 
+[node name="chapter" type="MarginContainer" parent="gui"]
+visible = false
+anchor_right = 1.0
+margin_top = 50.0
+margin_bottom = 16.0
+script = ExtResource( 16 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="text" type="Label" parent="gui/chapter"]
+margin_right = 896.0
+margin_bottom = 16.0
+theme = ExtResource( 2 )
+align = 1
+
+[node name="anim" type="AnimationPlayer" parent="gui/chapter"]
+anims/fade = SubResource( 24 )
+
+[node name="timer" type="Timer" parent="gui/chapter"]
+one_shot = true
+
 [node name="pause" type="MarginContainer" parent="gui"]
 visible = false
 anchor_top = 0.5
@@ -895,3 +932,4 @@ script = ExtResource( 9 )
 loc_prefix = "ui_"
 [connection signal="on_fade_finish" from="camera" to="." method="_on_camera_fade_finish"]
 [connection signal="animation_finished" from="camera/fade" to="camera" method="_on_fade_animation_finished"]
+[connection signal="timeout" from="gui/chapter/timer" to="gui/chapter" method="_on_timer_timeout"]

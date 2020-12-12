@@ -100,7 +100,7 @@ func reset():
 	load_scene(first_scene)
 
 
-func load_scene(scene_name):
+func load_scene(scene_name, display_name = false):
 	player.position.x = player.startx
 	camera.position.x = player.position.x
 	camera.force_update_scroll()
@@ -110,12 +110,15 @@ func load_scene(scene_name):
 	if current_scene:
 		current_scene.queue_free()
 	current_scene = scene
+	if display_name:
+		get_node("gui/chapter").display("ui_chapter_" + scene_name)
 
 
 func _on_dialogue_end(index):
 	if index == 1:
 		camera.fadeout()
 		player.set_active(true)
+		get_node("gui/chapter").display("ui_chapter_intro")
 	if index == 3:
 		get_node("monastery/door").play("open")
 		get_node("monastery/monks/guard1").play("point")
