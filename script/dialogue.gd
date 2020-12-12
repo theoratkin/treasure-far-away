@@ -63,8 +63,14 @@ func start_dialogue():
 		dialogue.margin_top = 20
 	player.can_move = false
 	dialogue.visible = true
+	dialogue_text.visible = true
+	dialogue_choices.visible = false
 	dialogue_started = true
 	_index = 0
+	_branch = 1
+	_choice = false
+	_selected_choice = 0
+	_choices = []
 	proceed()
 
 

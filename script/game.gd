@@ -20,9 +20,14 @@ var current_scene = null
 onready var _main_menu = get_node("gui/main")
 onready var _pause_menu = get_node("gui/pause")
 onready var _options_menu = get_node("gui/options")
+onready var _dialogue = get_node("gui/dialogue")
+
+var _dialogue_text_visible = true
+var _dialogue_choices_visible = false
 
 var paused = false
 var player_force_stop = false
+
 
 func _ready():
 	randomize()
@@ -53,22 +58,30 @@ func _pause():
 	_pause_menu.focus()
 	player.can_move = false
 	paused = true
+	if _dialogue.visible and _dialogue.margin_left == 0:
+		_dialogue_text_visible = _dialogue.get_node("text").visible
+		_dialogue.get_node("text").visible = false
+		_dialogue_choices_visible = _dialogue.get_node("choices").visible
+		_dialogue.get_node("choices").visible = false
 
 
 func _unpause():
 	paused = false
+	if _dialogue.visible and _dialogue.margin_left == 0:
+		_dialogue.get_node("text").visible = _dialogue_text_visible
+		_dialogue.get_node("choices").visible = _dialogue_choices_visible
 	emit_signal("on_unpause")
 
 
 func play():
 	#player.set_active(true)
-	get_node("preface").start_dialogue()
 	_unpause()
+	get_node("preface").start_dialogue()
 
 
 func resume():
 	_unpause()
-	if not get_node("gui/dialogue").visible and not player_force_stop:
+	if not _dialogue.visible and not player_force_stop:
 		player.can_move = true
 
 
