@@ -472,21 +472,9 @@ margin_right = 896.0
 margin_bottom = 198.0
 custom_constants/separation = 10
 
-[node name="preface" type="Label" parent="gui/chapters/buttons"]
+[node name="intro" type="Label" parent="gui/chapters/buttons"]
 margin_right = 896.0
 margin_bottom = 16.0
-focus_neighbour_bottom = NodePath("../intro")
-focus_mode = 2
-theme = ExtResource( 2 )
-text = "Preface"
-align = 1
-script = ExtResource( 9 )
-loc_prefix = "ui_chapter_"
-
-[node name="intro" type="Label" parent="gui/chapters/buttons"]
-margin_top = 26.0
-margin_right = 896.0
-margin_bottom = 42.0
 focus_neighbour_top = NodePath("../preface")
 focus_neighbour_bottom = NodePath("../puzzle1")
 focus_mode = 2
@@ -497,9 +485,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="puzzle1" type="Label" parent="gui/chapters/buttons"]
-margin_top = 52.0
+margin_top = 26.0
 margin_right = 896.0
-margin_bottom = 68.0
+margin_bottom = 42.0
 focus_neighbour_top = NodePath("../intro")
 focus_neighbour_bottom = NodePath("../puzzle2")
 focus_mode = 2
@@ -510,9 +498,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="puzzle2" type="Label" parent="gui/chapters/buttons"]
-margin_top = 78.0
+margin_top = 52.0
 margin_right = 896.0
-margin_bottom = 94.0
+margin_bottom = 68.0
 focus_neighbour_top = NodePath("../puzzle1")
 focus_neighbour_bottom = NodePath("../puzzle3")
 focus_mode = 2
@@ -523,9 +511,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="puzzle3" type="Label" parent="gui/chapters/buttons"]
-margin_top = 104.0
+margin_top = 78.0
 margin_right = 896.0
-margin_bottom = 120.0
+margin_bottom = 94.0
 focus_neighbour_top = NodePath("../puzzle2")
 focus_neighbour_bottom = NodePath("../monastery")
 focus_mode = 2
@@ -536,9 +524,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="monastery" type="Label" parent="gui/chapters/buttons"]
-margin_top = 130.0
+margin_top = 104.0
 margin_right = 896.0
-margin_bottom = 146.0
+margin_bottom = 120.0
 focus_neighbour_top = NodePath("../puzzle3")
 focus_neighbour_bottom = NodePath("../treasury")
 focus_mode = 2
@@ -549,9 +537,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="treasury" type="Label" parent="gui/chapters/buttons"]
-margin_top = 156.0
+margin_top = 130.0
 margin_right = 896.0
-margin_bottom = 172.0
+margin_bottom = 146.0
 focus_neighbour_top = NodePath("../monastery")
 focus_neighbour_bottom = NodePath("../back")
 focus_mode = 2
@@ -562,9 +550,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_chapter_"
 
 [node name="back" type="Label" parent="gui/chapters/buttons"]
-margin_top = 182.0
+margin_top = 156.0
 margin_right = 896.0
-margin_bottom = 198.0
+margin_bottom = 172.0
 focus_neighbour_top = NodePath("../treasury")
 focus_mode = 2
 theme = ExtResource( 2 )
