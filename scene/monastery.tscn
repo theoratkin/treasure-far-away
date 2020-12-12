@@ -8,35 +8,35 @@
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=6]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=7]
 
-[sub_resource type="AtlasTexture" id=21]
+[sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 5 )
 region = Rect2( 0, 0, 24, 32 )
 
-[sub_resource type="AtlasTexture" id=22]
+[sub_resource type="AtlasTexture" id=2]
 atlas = ExtResource( 5 )
 region = Rect2( 24, 0, 24, 32 )
 
-[sub_resource type="AtlasTexture" id=23]
+[sub_resource type="AtlasTexture" id=3]
 atlas = ExtResource( 5 )
 region = Rect2( 48, 0, 24, 32 )
 
-[sub_resource type="AtlasTexture" id=24]
+[sub_resource type="AtlasTexture" id=4]
 atlas = ExtResource( 5 )
 region = Rect2( 72, 0, 24, 32 )
 
-[sub_resource type="AtlasTexture" id=25]
+[sub_resource type="AtlasTexture" id=5]
 atlas = ExtResource( 5 )
 region = Rect2( 96, 0, 24, 32 )
 
-[sub_resource type="SpriteFrames" id=20]
+[sub_resource type="SpriteFrames" id=6]
 animations = [ {
-"frames": [ SubResource( 21 ), SubResource( 22 ), SubResource( 23 ), SubResource( 24 ), SubResource( 25 ) ],
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ) ],
 "loop": false,
 "name": "open",
 "speed": 5.0
 } ]
 
-[sub_resource type="RectangleShape2D" id=26]
+[sub_resource type="RectangleShape2D" id=7]
 extents = Vector2( 1, 16 )
 
 [node name="monastery" type="Node2D"]
@@ -69,6 +69,7 @@ tile_data = PoolIntArray( 62, 1, 393216, 63, 1, 393217, 64, 1, 393217, 65, 1, 39
 [node name="monks" type="Node2D" parent="."]
 
 [node name="guard1" parent="monks" instance=ExtResource( 4 )]
+position = Vector2( 486, 56 )
 
 [node name="guide1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 755, 96 )
@@ -79,14 +80,14 @@ gender = 1
 
 [node name="door" type="AnimatedSprite" parent="."]
 position = Vector2( 489, 88 )
-frames = SubResource( 20 )
+frames = SubResource( 6 )
 animation = "open"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="door"]
 position = Vector2( 9, 0 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="door/StaticBody2D"]
-shape = SubResource( 26 )
+shape = SubResource( 7 )
 disabled = true
 
 [node name="dialogue_guard" parent="." instance=ExtResource( 6 )]
