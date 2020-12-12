@@ -6,6 +6,10 @@ onready var game = get_node("/root/root")
 
 var last_selected
 
+
+var ignore_input = false
+
+
 func _ready():
 	if name == "main":
 		last_selected = get_node("buttons/play")
@@ -15,14 +19,17 @@ func _ready():
 		focus()
 
 
-func focus():
+func focus(ignore_input = false):
 	last_selected.grab_focus()
+	self.ignore_input = ignore_input
 
 
 func _process(_delta):
 	if not visible:
 		return
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_released("ui_accept"):
+		ignore_input = false
+	if Input.is_action_just_pressed("ui_accept") and not ignore_input:
 		last_selected = get_focus_owner()
 		_handle_button(last_selected.name)
 

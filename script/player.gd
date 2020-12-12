@@ -19,6 +19,8 @@ var eyelids
 
 var gender
 
+var idle_name = "idle"
+
 func _ready():
 	set_gender("f")
 	eyelids = get_node("eyelids")
@@ -31,6 +33,13 @@ func _ready():
 func set_active(state):
 	can_move = state
 	visible = state
+
+
+func opposite_gender():
+	if gender == "m":
+		return "f"
+	else:
+		return "m"
 
 
 func set_gender(id):
@@ -67,7 +76,7 @@ func flip(state):
 func get_input():
 	if not can_move:
 		velocity.x = 0
-		sprite.play("idle")
+		sprite.play(idle_name)
 		blink(true)
 		align_position_to_pixels()
 		return

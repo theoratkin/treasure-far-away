@@ -69,15 +69,12 @@ tile_data = PoolIntArray( 62, 1, 393216, 63, 1, 393217, 64, 1, 393217, 65, 1, 39
 [node name="monks" type="Node2D" parent="."]
 
 [node name="guard1" parent="monks" instance=ExtResource( 4 )]
-frame = 1
 
 [node name="guide1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 755, 96 )
-frame = 1
 
 [node name="guide2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 765, 96 )
-frame = 1
 gender = 1
 
 [node name="door" type="AnimatedSprite" parent="."]

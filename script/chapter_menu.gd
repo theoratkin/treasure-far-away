@@ -11,9 +11,9 @@ func _ready():
 	pass
 	
 	
-func focus():
+func focus(ignore_input = true):
 	get_node("buttons/back").grab_focus()
-	ignore_input = true
+	self.ignore_input = ignore_input
 
 func _process(_delta):
 	if not visible:
@@ -26,7 +26,7 @@ func _process(_delta):
 
 func _handle_button(button):
 	if button == "back":
-		get_node("../main").focus()
+		get_node("../main").focus(true)
 		get_node("../main").visible = true
 		visible = false
 		return
@@ -42,4 +42,7 @@ func _on_fade_finish(fade_name):
 	if fade_name != "chapters":
 		return
 	game.load_scene(scene_to_load)
-	game.play()
+	if scene_to_load == "intro":
+		game.play()
+	else:
+		game.start()

@@ -25,6 +25,8 @@ onready var _dialogue = get_node("gui/dialogue")
 var _dialogue_text_visible = true
 var _dialogue_choices_visible = false
 
+var _game_ending = 1
+
 var paused = false
 var player_force_stop = false
 
@@ -79,6 +81,11 @@ func play():
 	get_node("preface").start_dialogue()
 
 
+func start():
+	player.set_active(true)
+	_unpause()
+
+
 func resume():
 	_unpause()
 	if not _dialogue.visible and not player_force_stop:
@@ -89,6 +96,7 @@ func reset():
 	_unpause()
 	player.set_active(false)
 	player_force_stop = false
+	player.idle_name = "idle"
 	load_scene(first_scene)
 
 
@@ -116,6 +124,32 @@ func _on_dialogue_end(index):
 		get_node("monastery/monks/guide1").connect("on_stop", self, "_on_monk_stop")
 		get_node("monastery/monks/guide1").walk(860)
 		get_node("monastery/monks/guide2").walk(860)
+	if index == 5:
+		get_node("epilogue" + str(_game_ending)).start_dialogue()
+	if index == 6 or index == 7:
+		_ending_scene()
+
+
+func _ending_scene():
+	load_scene("intro")
+	player.position = get_node("intro/grandpa").position
+	player.can_move = false
+	player.idle_name = "old"
+	get_node("intro/grandpa").queue_free()
+	get_node("intro/dialogue_zone").queue_free()
+	camera.position.x = player.position.x
+	camera.force_update_scroll()
+	camera.reset_smoothing()
+	var scene = load("res://prefab/fake_player_%s.tscn" % player.opposite_gender()).instance()
+	get_node("intro").add_child(scene)
+	get_node("intro/end_timer").connect("timeout", self, "_end")
+
+
+func _end():
+	get_node("gui/end").visible = true
+	get_node("gui/end").focus(false)
+	get_node("gui/main").last_selected = get_node("gui/main/buttons/play")
+	reset()
 
 
 func _on_monk_stop():
@@ -130,7 +164,10 @@ func _on_dialogue_choice(key):
 		player.set_gender("f")
 	if key == "d1_b4_r2_g6":
 		player.set_gender("m")
-
+	if key == "d5_b5_r1_g6":
+		_game_ending = 1
+	if key == "d5_b5_r2_g7":
+		_game_ending = 2
 
 func _on_dialogue_proceed(key):
 	if key == "d4_b1_c3":
