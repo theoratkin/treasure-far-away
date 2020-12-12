@@ -690,6 +690,7 @@ script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="skip" type="Label" parent="gui/pause/buttons"]
+visible = false
 margin_top = 26.0
 margin_right = 896.0
 margin_bottom = 42.0

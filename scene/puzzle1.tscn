@@ -16,6 +16,9 @@ position = Vector2( 512, 104 )
 position = Vector2( 96, -56 )
 texture = ExtResource( 5 )
 
+[node name="camera_snap" parent="puzzle1" index="2"]
+position = Vector2( 48, 32 )
+
 [node name="platform1" parent="puzzle1" instance=ExtResource( 6 )]
 position = Vector2( 32, -24 )
 texture = ExtResource( 4 )
@@ -30,6 +33,9 @@ position = Vector2( 1024, 104 )
 [node name="wall" parent="puzzle2" index="1"]
 position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
+
+[node name="camera_snap" parent="puzzle2" index="2"]
+position = Vector2( 64, 32 )
 
 [node name="platform1" parent="puzzle2" instance=ExtResource( 6 )]
 position = Vector2( 32, -24 )
@@ -50,6 +56,9 @@ position = Vector2( 1536, 104 )
 position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
 
+[node name="camera_snap" parent="puzzle3" index="2"]
+position = Vector2( 64, 32 )
+
 [node name="platform1" parent="puzzle3" instance=ExtResource( 6 )]
 position = Vector2( 32, -72 )
 texture = ExtResource( 4 )
@@ -68,6 +77,9 @@ position = Vector2( 2048, 104 )
 [node name="wall" parent="puzzle4" index="1"]
 position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
+
+[node name="camera_snap" parent="puzzle4" index="2"]
+position = Vector2( 64, 32 )
 
 [node name="platform1" parent="puzzle4" instance=ExtResource( 6 )]
 position = Vector2( 32, -16 )

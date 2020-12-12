@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://script/puzzle_pillar.gd" type="Script" id=1]
+[ext_resource path="res://prefab/camera_snap.tscn" type="PackedScene" id=2]
 [ext_resource path="res://prefab/platform_pillar.tscn" type="PackedScene" id=3]
 [ext_resource path="res://texture/platform_grass_red.png" type="Texture" id=4]
 [ext_resource path="res://texture/platform_grass.png" type="Texture" id=5]
@@ -29,3 +30,6 @@ position = Vector2( 0, 48 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall/StaticBody2D"]
 shape = SubResource( 1 )
+
+[node name="camera_snap" parent="." instance=ExtResource( 2 )]
+position = Vector2( 32, 32 )

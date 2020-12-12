@@ -2,6 +2,8 @@ extends Node2D
 
 onready var player = get_node("/root/root/player")
 
+onready var skip_button = get_node("/root/root/gui/pause/buttons/skip")
+
 var pillars = []
 var pillar_reset
 

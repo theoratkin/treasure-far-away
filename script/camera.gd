@@ -8,13 +8,18 @@ onready var player = get_node("/root/root/player")
 
 onready var _fade = get_node("fade")
 
+var follow_object
 
 var _fade_name
 var _fadeout_automatically
 
 
+func _ready():
+	follow_object = player
+
+
 func _process(_delta):
-	position.x = player.position.x
+	global_position.x = follow_object.global_position.x
 
 
 func fadein(name, fadeout_automatically = true):
