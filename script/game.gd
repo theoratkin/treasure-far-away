@@ -117,3 +117,9 @@ func _on_dialogue_proceed(key):
 		get_node("monastery/monks/guide1").play("point")
 	if key == "d4_b1_c10":
 		get_node("monastery/monks/guide1").play("idle")
+	if key == "d5_b6_c1":
+		get_node("treasury/monks/guide1").jump(true)
+		get_node("treasury/monks/guide2").jump(true)
+	if key == "d5_b6_c2":
+		get_node("treasury/monks/guide1").jump(false)
+		get_node("treasury/monks/guide2").jump(false)

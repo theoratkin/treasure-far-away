@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=2]
+[gd_scene load_steps=28 format=2]
 
 [ext_resource path="res://texture/characters.png" type="Texture" id=1]
 [ext_resource path="res://script/monk.gd" type="Script" id=2]
@@ -34,6 +34,10 @@ region = Rect2( 0, 48, 8, 16 )
 [sub_resource type="AtlasTexture" id=18]
 atlas = ExtResource( 1 )
 region = Rect2( 8, 48, 8, 16 )
+
+[sub_resource type="AtlasTexture" id=29]
+atlas = ExtResource( 1 )
+region = Rect2( 48, 64, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=19]
 atlas = ExtResource( 1 )
@@ -87,6 +91,10 @@ region = Rect2( 0, 64, 8, 16 )
 atlas = ExtResource( 1 )
 region = Rect2( 8, 64, 8, 16 )
 
+[sub_resource type="AtlasTexture" id=30]
+atlas = ExtResource( 1 )
+region = Rect2( 48, 48, 8, 16 )
+
 [sub_resource type="SpriteFrames" id=14]
 animations = [ {
 "frames": [ SubResource( 1 ), SubResource( 2 ) ],
@@ -108,6 +116,11 @@ animations = [ {
 "loop": true,
 "name": "idle_man",
 "speed": 2.0
+}, {
+"frames": [ SubResource( 29 ) ],
+"loop": true,
+"name": "jump_woman",
+"speed": 5.0
 }, {
 "frames": [ SubResource( 19 ), SubResource( 20 ) ],
 "loop": true,
@@ -138,12 +151,54 @@ animations = [ {
 "loop": true,
 "name": "idle_woman",
 "speed": 2.0
+}, {
+"frames": [ SubResource( 30 ) ],
+"loop": true,
+"name": "jump_man",
+"speed": 5.0
 } ]
 
+[sub_resource type="Animation" id=31]
+resource_name = "jump"
+length = 0.7
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.25, 0.5 ),
+"transitions": PoolRealArray( 0.5, 2, 1.5 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( 0, -8 ), Vector2( 0, 0 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"values": [ {
+"args": [ "jumped" ],
+"method": "_jump_animation_callbacks"
+}, {
+"args": [ "landed" ],
+"method": "_jump_animation_callbacks"
+} ]
+}
+
 [node name="monk" type="AnimatedSprite"]
-position = Vector2( 486, 56 )
+position = Vector2( 486, 96 )
 frames = SubResource( 14 )
 animation = "idle"
 playing = true
 script = ExtResource( 2 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/jump = SubResource( 31 )
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

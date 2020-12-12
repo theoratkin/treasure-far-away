@@ -11,6 +11,7 @@ const MOVEMENT_SPEED = 20
 var hooded = false
 var move
 var _moving = false
+var _jumping = false
 
 func _ready():
 	hooded = animation == "idle" or animation == "point"
@@ -31,6 +32,12 @@ func walk(to_x):
 	_moving = true
 
 
+func jump(state):
+	_jumping = state
+	if state:
+		$AnimationPlayer.play("jump")
+
+
 func play(anim = "default", backwards = false):
 	var gender_name = "man"
 	if gender == 1:
@@ -38,7 +45,7 @@ func play(anim = "default", backwards = false):
 	if (anim == "idle" or anim == "point") and hooded:
 		.play(anim, backwards)
 		return
-	if anim == "idle" or anim == "walk" or anim == "point":
+	if anim == "idle" or anim == "walk" or anim == "point" or anim == "jump":
 		.play("%s_%s" % [anim, gender_name], backwards)
 	else:
 		.play(anim, backwards)
@@ -48,3 +55,12 @@ func _on_animation_finished():
 	if animation == "unhood":
 		hooded = false
 		play("idle")
+
+
+func _jump_animation_callbacks(state):
+	if state == "jumped":
+		play("jump")
+	if state == "landed":
+		play("idle")
+		if not _jumping:
+			$AnimationPlayer.stop()
