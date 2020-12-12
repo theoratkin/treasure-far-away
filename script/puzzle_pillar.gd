@@ -32,6 +32,8 @@ func reset(_platform):
 	for pillar in pillars:
 		pillar.set_height(pillar.initial_height)
 		pillar.swap_directions = false
+	skipped = false
+	get_node("wall").buildup()
 
 func _on_platform_jump(platform):
 	if platform.height == platform.min_height:

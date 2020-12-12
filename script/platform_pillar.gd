@@ -58,6 +58,10 @@ func _process(delta):
 		$dustr.visible = false
 	if playerInside:
 		player.snap = moving
+	_enable_depending_on_player_level()
+
+
+func _enable_depending_on_player_level():
 	if player.position.y + 7 <= global_position.y:
 		_shape.set_deferred("disabled", false)
 	else:
