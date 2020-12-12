@@ -98,8 +98,8 @@ func _on_dialogue_end(index):
 		player.can_move = false
 		player_force_stop = true
 		get_node("monastery/monks/guide1").connect("on_stop", self, "_on_monk_stop")
-		get_node("monastery/monks/guide1").walk(850)
-		get_node("monastery/monks/guide2").walk(850)
+		get_node("monastery/monks/guide1").walk(860)
+		get_node("monastery/monks/guide2").walk(860)
 
 
 func _on_monk_stop():

@@ -68,6 +68,8 @@ func get_input():
 	if not can_move:
 		velocity.x = 0
 		sprite.play("idle")
+		blink(true)
+		align_position_to_pixels()
 		return
 	velocity.x = 0
 	var right = Input.is_action_pressed('right')

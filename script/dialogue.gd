@@ -35,6 +35,7 @@ var _selected_choice = 0
 var _choices = []
 
 var ignore_input = false
+var _end_keyword = false
 
 class KeyProps:
 	var branch
@@ -62,7 +63,7 @@ func set_text(key):
 
 
 func proceed():
-	if _index == len(_keys):
+	if _index == len(_keys) or _end_keyword:
 		end_dialogue()
 		return
 	var key = _keys[_index]
@@ -81,6 +82,8 @@ func proceed():
 	if props.goto > 0:
 		_goto(props.goto)
 	emit_signal("on_dialogue_proceed", key)
+	if "END" in key:
+		_end_keyword = true
 
 
 func _ready():
