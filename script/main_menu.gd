@@ -13,6 +13,8 @@ var _fade_signal_connected = false
 func _ready():
 	if name == "main":
 		last_selected = get_node("buttons/play")
+		if OS.get_name() == "HTML5":
+			get_node("buttons/exit").visible = false
 	else:
 		last_selected = get_node("buttons/continue")
 	if visible:
