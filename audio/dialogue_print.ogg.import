@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/dialogue_print.ogg-3c7ee94a71ec5b1590810625ae3cb0ab.oggstr"
+
+[deps]
+
+source_file="res://audio/dialogue_print.ogg"
+dest_files=[ "res://.import/dialogue_print.ogg-3c7ee94a71ec5b1590810625ae3cb0ab.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

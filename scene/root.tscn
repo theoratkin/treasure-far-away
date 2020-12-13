@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=2]
+[gd_scene load_steps=42 format=2]
 
 [ext_resource path="res://script/player.gd" type="Script" id=1]
 [ext_resource path="res://gui/theme/default.tres" type="Theme" id=2]
@@ -16,6 +16,7 @@
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=14]
 [ext_resource path="res://script/language_menu.gd" type="Script" id=15]
 [ext_resource path="res://script/chapter_name.gd" type="Script" id=16]
+[ext_resource path="res://audio/dialogue_print.ogg" type="AudioStream" id=17]
 
 [sub_resource type="Animation" id=1]
 resource_name = "fadein"
@@ -428,6 +429,10 @@ valign = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="print" type="AudioStreamPlayer" parent="gui/dialogue"]
+stream = ExtResource( 17 )
+volume_db = -10.0
 
 [node name="end" type="MarginContainer" parent="gui"]
 visible = false

@@ -18,6 +18,7 @@ const PRINTING_SPEED = 20
 
 onready var dialogue = get_node("/root/root/gui/dialogue")
 onready var dialogue_text = dialogue.get_node("text")
+onready var dialogue_print_sound = dialogue.get_node("print")
 onready var dialogue_choices = dialogue.get_node("choices")
 
 onready var game = get_node("/root/root")
@@ -141,6 +142,9 @@ func _process(delta):
 	var total = dialogue_text.get_total_character_count()
 	if dialogue_text.visible_characters < total:
 		_visible_characters += delta * PRINTING_SPEED
+		if _visible_characters > dialogue_text.visible_characters:
+			if dialogue_text.visible_characters % 2 == 1:
+				dialogue_print_sound.play()
 		dialogue_text.visible_characters = _visible_characters
 	if Input.is_action_just_released("ui_accept"):
 		ignore_input = false
