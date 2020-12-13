@@ -46,6 +46,7 @@ var _end_keyword = false
 class KeyProps:
 	var branch
 	var type
+	var id
 	var goto = 0
 	var gender
 
@@ -131,9 +132,35 @@ func _load_keys():
 	_keys = _get_keys_from_loc_file("res://loc/%s.csv" % loc, dialogue_index)
 
 func _on_language_update():
+	if not dialogue_started:
+		return
+#	var key = _keys[_index - 1]
+#	var props1 = _parse_key(key)
 	_load_keys()
-	set_text(tr(_keys[_index - 1]))
-	_update_choices_text()
+#	var i = -1
+#	for k in _keys:
+#		i += 1 
+#		var props2 = _parse_key(k)
+#		if props1.branch == props2.branch and \
+#			props1.type == props2.type and \
+#			props1.id == props2.id:
+#				if props1.gender == props2.gender:
+#					_index = i
+#					break
+#				if not props1.gender and props2.gender:
+#					if props2.gender != player.gender:
+#						continue
+#					else:
+#						_index = i
+#						break
+#				if not props2.gender and props1.gender:
+#					_index = i
+#					break
+#	_index += 1
+	if not _choice:
+		set_text(tr(_keys[_index - 1]))
+	else:
+		_update_choices_text()
 
 
 func _on_unpause():
@@ -191,6 +218,8 @@ func _parse_key(key) -> KeyProps:
 			props.branch = int(s)
 		if s[0] == "c" or s[0] == "r":
 			props.type = s[0]
+			s.erase(0, 1)
+			props.id = int(s)
 		if s[0] == "g":
 			s.erase(0, 1)
 			props.goto = int(s)
