@@ -5,6 +5,7 @@ export(String) var loc_prefix
 
 
 var focused = false
+onready var _select_sound = get_node("/root/root/gui/select_sound")
 
 
 func _ready():
@@ -26,6 +27,7 @@ func update_text():
 
 func _focus_entered():
 	focused = true
+	_select_sound.play()
 	update_text()
 
 
