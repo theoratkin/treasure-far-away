@@ -21,6 +21,9 @@ var gender
 
 var idle_name = "idle"
 
+const JUMP_BUFFER = 0.3
+var _jump_buffer = 0.0
+
 func _ready():
 	set_gender("f")
 	eyelids = get_node("eyelids")
@@ -85,8 +88,12 @@ func get_input():
 	var left = Input.is_action_pressed('left')
 	var jump = Input.is_action_just_pressed('jump')
 	
-	if is_on_floor() and jump:
+	if not is_on_floor() and jump:
+		_jump_buffer = JUMP_BUFFER
+	
+	if is_on_floor() and (jump or _jump_buffer > 0):
 		velocity.y = jump_speed
+		_jump_buffer = 0
 		emit_signal("on_jump")
 	
 	if right:
@@ -128,3 +135,5 @@ func _physics_process(delta):
 		velocity = move_and_slide(velocity, Vector2(0, -1))
 	else:
 		velocity = move_and_slide_with_snap(velocity, Vector2(0, 8), Vector2(0, -1))
+	if _jump_buffer > 0:
+		_jump_buffer -= delta
