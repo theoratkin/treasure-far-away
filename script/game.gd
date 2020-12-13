@@ -191,6 +191,7 @@ func _on_dialogue_proceed(key):
 func _on_camera_fade_finish(name):
 	if name == "preface":
 		get_node("preface").start_dialogue()
+		get_node("intro/parallax/mountains").visible = true
 	if name == "epilogue":
 		get_node("epilogue" + str(_game_ending)).start_dialogue()
 	if name == "end":

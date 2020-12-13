@@ -54,10 +54,12 @@ tile_data = PoolIntArray( 524287, 536870913, 65536, 589823, 536870913, 65536, 65
 [node name="guide1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 512, 96 )
 animation = "idle_man"
+frame = 1
 
 [node name="guide2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 522, 96 )
 animation = "idle_woman"
+frame = 1
 gender = 1
 
 [node name="dialogue_guide" parent="." instance=ExtResource( 6 )]
