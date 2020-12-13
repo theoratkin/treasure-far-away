@@ -152,7 +152,6 @@ animation = "idle_kid"
 [node name="monk4" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 1130, 96 )
 animation = "idle_woman"
-frame = 1
 
 [node name="monk5" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 1230, 96 )
