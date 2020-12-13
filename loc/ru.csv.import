@@ -12,5 +12,5 @@ dest_files=[ "res://loc/ru.ru.translation" ]
 
 [params]
 
-compress=true
+compress=false
 delimiter=0

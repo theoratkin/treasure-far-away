@@ -44,6 +44,7 @@ var ignore_input = false
 var _end_keyword = false
 
 class KeyProps:
+	var dialogue_id = 0
 	var branch
 	var type
 	var id
@@ -129,7 +130,7 @@ func _ready():
 
 func _load_keys():
 	var loc = TranslationServer.get_locale().split("_")[0]
-	_keys = _get_keys_from_loc_file("res://loc/%s.csv" % loc, dialogue_index)
+	_keys = _get_keys_from_loc_file("res://loc/%s.%s.translation" % [loc, loc], dialogue_index)
 
 func _on_language_update():
 	if not dialogue_started:
@@ -213,6 +214,9 @@ func _parse_key(key) -> KeyProps:
 	var props = KeyProps.new()
 	var split = key.split("_")
 	for s in split:
+		if s[0] == "d":
+			s.erase(0, 1)
+			props.dialogue_id = int(s)
 		if s[0] == "b":
 			s.erase(0, 1)
 			props.branch = int(s)
@@ -277,14 +281,41 @@ func _on_body_entered(body):
 
 
 func _get_keys_from_loc_file(path, index):
-	var file = File.new()
-	var keys = []
-	file.open(path, file.READ)
-	var i = 0
-	while !file.eof_reached():
-		var csv = file.get_csv_line()
-		if len(csv[0]) != 0 and i != 0 and ("d%d_" % index) in csv[0]:
-			keys.append(csv[0])
-		i += 1
-	file.close()
-	return keys
+	#print(path)
+	var res = load(path)
+	#print(res.get_message_count())
+	var keys = res.get_message_list()
+	var sorted = []
+	
+	for key in keys:
+		var props = _parse_key(key)
+		if props.dialogue_id != dialogue_index:
+			continue
+		sorted.append(key)
+	
+	sorted.sort()
+	#sorted.sort_custom(self, "_sort_keys_branches")
+	#sorted.sort_custom(self, "_sort_keys_types")
+
+#	for key in sorted:
+#		print(key)
+#	print("----")
+	
+	return sorted
+
+
+func _sort_keys_branches(a, b):
+	var ap = _parse_key(a)
+	var bp = _parse_key(b)
+	if ap.branch < bp.branch:
+		return true
+	return false
+
+
+func _sort_keys_types(a, b):
+	var ap = _parse_key(a)
+	var bp = _parse_key(b)
+	if ap.branch == bp.branch:
+		if ap.type == "r" and bp.type == "c":
+			return false
+	return true
