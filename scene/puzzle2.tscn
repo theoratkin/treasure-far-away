@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://prefab/puzzle_pillar.tscn" type="PackedScene" id=2]
@@ -10,31 +10,38 @@
 [ext_resource path="res://prefab/parallax_trees1.tscn" type="PackedScene" id=8]
 [ext_resource path="res://texture/parallax_trees_2.png" type="Texture" id=9]
 [ext_resource path="res://texture/parallax_trees_3.png" type="Texture" id=10]
+[ext_resource path="res://audio/forest.ogg" type="AudioStream" id=11]
 
 [node name="puzzle2" type="Node2D"]
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+[node name="audio" type="Node2D" parent="."]
+
+[node name="forest" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 11 )
+autoplay = true
+
+[node name="parallax" type="ParallaxBackground" parent="."]
 layer = -1
 
-[node name="trees3" parent="ParallaxBackground" instance=ExtResource( 8 )]
+[node name="trees3" parent="parallax" instance=ExtResource( 8 )]
 motion_scale = Vector2( 0.1, 1 )
 
-[node name="Sprite" parent="ParallaxBackground/trees3" index="0"]
+[node name="Sprite" parent="parallax/trees3" index="0"]
 texture = ExtResource( 10 )
 region_rect = Rect2( -400, 0, 3000, 104 )
 
-[node name="trees2" parent="ParallaxBackground" instance=ExtResource( 8 )]
+[node name="trees2" parent="parallax" instance=ExtResource( 8 )]
 motion_scale = Vector2( 0.2, 1 )
 
-[node name="Sprite" parent="ParallaxBackground/trees2" index="0"]
+[node name="Sprite" parent="parallax/trees2" index="0"]
 texture = ExtResource( 9 )
 region_rect = Rect2( -200, 0, 3000, 104 )
 
-[node name="trees" parent="ParallaxBackground" instance=ExtResource( 8 )]
+[node name="trees" parent="parallax" instance=ExtResource( 8 )]
 
-[node name="bushes2" parent="ParallaxBackground" instance=ExtResource( 7 )]
+[node name="bushes2" parent="parallax" instance=ExtResource( 7 )]
 
-[node name="bushes1" parent="ParallaxBackground" instance=ExtResource( 6 )]
+[node name="bushes1" parent="parallax" instance=ExtResource( 6 )]
 
 [node name="puzzle1" parent="." instance=ExtResource( 2 )]
 position = Vector2( 512, 104 )
@@ -42,12 +49,6 @@ position = Vector2( 512, 104 )
 [node name="wall" parent="puzzle1" index="1"]
 position = Vector2( 168, -88 )
 texture = ExtResource( 5 )
-
-[node name="dustr" parent="puzzle1/wall" index="2"]
-frame = 2
-
-[node name="dustl" parent="puzzle1/wall" index="3"]
-frame = 2
 
 [node name="camera_snap" parent="puzzle1" index="2"]
 position = Vector2( 80, 32 )
@@ -64,12 +65,6 @@ position = Vector2( 1024, 104 )
 [node name="wall" parent="puzzle2" index="1"]
 position = Vector2( 168, -80 )
 texture = ExtResource( 5 )
-
-[node name="dustr" parent="puzzle2/wall" index="2"]
-frame = 2
-
-[node name="dustl" parent="puzzle2/wall" index="3"]
-frame = 2
 
 [node name="camera_snap" parent="puzzle2" index="2"]
 position = Vector2( 80, 32 )
@@ -91,12 +86,6 @@ position = Vector2( 1536, 104 )
 position = Vector2( 168, -88 )
 texture = ExtResource( 5 )
 
-[node name="dustr" parent="puzzle3/wall" index="2"]
-frame = 2
-
-[node name="dustl" parent="puzzle3/wall" index="3"]
-frame = 2
-
 [node name="camera_snap" parent="puzzle3" index="2"]
 position = Vector2( 80, 32 )
 
@@ -115,12 +104,6 @@ position = Vector2( 2048, 104 )
 [node name="wall" parent="puzzle4" index="1"]
 position = Vector2( 160, -88 )
 texture = ExtResource( 5 )
-
-[node name="dustr" parent="puzzle4/wall" index="2"]
-frame = 2
-
-[node name="dustl" parent="puzzle4/wall" index="3"]
-frame = 2
 
 [node name="camera_snap" parent="puzzle4" index="2"]
 position = Vector2( 80, 32 )
@@ -153,9 +136,9 @@ __meta__ = {
 position = Vector2( 2560, 0 )
 level = "puzzle3"
 
-[editable path="ParallaxBackground/trees3"]
+[editable path="parallax/trees3"]
 
-[editable path="ParallaxBackground/trees2"]
+[editable path="parallax/trees2"]
 
 [editable path="puzzle1"]
 

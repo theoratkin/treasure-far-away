@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/tree_monastery_trunk.png" type="Texture" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://prefab/dialogue_zone.tscn" type="PackedScene" id=6]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=7]
 [ext_resource path="res://prefab/parallax_mountains2.tscn" type="PackedScene" id=8]
+[ext_resource path="res://audio/wind1.ogg" type="AudioStream" id=9]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 5 )
@@ -41,6 +42,13 @@ animations = [ {
 extents = Vector2( 1, 16 )
 
 [node name="monastery" type="Node2D"]
+
+[node name="audio" type="Node2D" parent="."]
+
+[node name="wind" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 9 )
+volume_db = 10.0
+autoplay = true
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 layer = -1
@@ -76,12 +84,15 @@ tile_data = PoolIntArray( 62, 1, 393216, 63, 1, 393217, 64, 1, 393217, 65, 1, 39
 
 [node name="guard1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 486, 56 )
+frame = 1
 
 [node name="guide1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 755, 96 )
+frame = 1
 
 [node name="guide2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 765, 96 )
+frame = 1
 gender = 1
 
 [node name="door" type="AnimatedSprite" parent="."]
