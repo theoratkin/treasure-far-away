@@ -105,10 +105,11 @@ func load_scene(scene_name, display_name = false):
 	camera.position.x = player.position.x
 	camera.force_update_scroll()
 	camera.reset_smoothing()
+	if current_scene:
+		remove_child(current_scene)
+		current_scene.queue_free()
 	var scene = load("res://scene/" + scene_name + ".tscn").instance()
 	add_child(scene)
-	if current_scene:
-		current_scene.queue_free()
 	current_scene = scene
 	if display_name:
 		get_node("gui/chapter").display("ui_chapter_" + scene_name)
@@ -167,9 +168,9 @@ func _on_dialogue_choice(key):
 		player.set_gender("f")
 	if key == "d1_b4_r2_g6":
 		player.set_gender("m")
-	if key == "d5_b5_r1_g6":
+	if "d5_b5_r1" in key:
 		_game_ending = 1
-	if key == "d5_b5_r2_g7":
+	if "d5_b5_r2" in key:
 		_game_ending = 2
 
 func _on_dialogue_proceed(key):
