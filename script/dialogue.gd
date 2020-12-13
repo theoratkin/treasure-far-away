@@ -119,15 +119,19 @@ func proceed():
 
 
 func _ready():
-	_keys = _get_keys_from_loc_file("res://loc/en.csv", dialogue_index)
+	_load_keys()
 	get_node("/root/root/gui/options").connect("on_language_update", self, "_on_language_update")
 	connect("on_dialogue_end", game, "_on_dialogue_end")
 	connect("on_dialogue_proceed", game, "_on_dialogue_proceed")
 	connect("on_choice", game, "_on_dialogue_choice")
 	game.connect("on_unpause", self, "_on_unpause")
 
+func _load_keys():
+	var loc = TranslationServer.get_locale().split("_")[0]
+	_keys = _get_keys_from_loc_file("res://loc/%s.csv" % loc, dialogue_index)
 
 func _on_language_update():
+	_load_keys()
 	set_text(tr(_keys[_index - 1]))
 
 
@@ -197,9 +201,13 @@ func _parse_key(key) -> KeyProps:
 func _choice_mode():
 	_choice = true
 	for i in range(_index, len(_keys)):
-		if not "r" in _keys[i]:
+		var props = _parse_key(_keys[i])
+		if props.type != "r":
 			_index = i
 			break
+		# Ignoring choices for the opposite gender
+		if props.gender and props.gender != player.gender:
+			continue
 		_choices.append(_keys[i])
 	for i in range(dialogue_choices.get_child_count()):
 		dialogue_choices.get_child(i).visible = false
