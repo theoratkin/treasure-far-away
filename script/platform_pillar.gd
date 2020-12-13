@@ -12,28 +12,31 @@ var height
 var swap_directions = false
 
 var move
+var moving = false
 
 var ground_y
 
 onready var _shape = get_node("StaticBody2D/CollisionShape2D")
+onready var _sound = get_node("sound")
+onready var _sound_stop = get_node("sound_stop")
 
 func bury():
 	if height == min_height:
 		return
-	move.y += 8
-	height -= 1
+	set_height(height - 1)
 
 
 func elevate():
 	if height == max_height:
 		return
-	move.y -= 8
-	height += 1
+	set_height(height + 1)
 
 
 func set_height(h):
 	height = h
 	move.y = _height_to_y(h)
+	if not _sound.playing:
+		_sound.play()
 
 
 func _ready():
@@ -48,14 +51,18 @@ func _ready():
 func _process(delta):
 	position = position.move_toward(move, movement_speed * delta)
 	var moving = position != move
+	var stopped = self.moving and !moving
+	self.moving = moving
 	if moving:
 		$dustl.visible = true
 		$dustr.visible = true
 		$dustl.global_position.y = ground_y - 4
 		$dustr.global_position.y = ground_y - 4
-	else:
+	elif stopped:
 		$dustl.visible = false
 		$dustr.visible = false
+		_sound.stop()
+		_sound_stop.play()
 	if playerInside:
 		player.snap = moving
 	_enable_depending_on_player_level()

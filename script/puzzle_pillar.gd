@@ -28,6 +28,8 @@ func skip():
 	skipped = true
 
 func reset(_platform):
+	if pillar_reset.height == 0:
+		return
 	pillar_reset.bury()
 	for pillar in pillars:
 		pillar.set_height(pillar.initial_height)

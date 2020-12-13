@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://tiles.tres" type="TileSet" id=1]
 [ext_resource path="res://prefab/portal.tscn" type="PackedScene" id=2]
@@ -9,17 +9,24 @@
 [ext_resource path="res://prefab/parallax_bushes2.tscn" type="PackedScene" id=7]
 [ext_resource path="res://prefab/parallax_bushes1.tscn" type="PackedScene" id=8]
 [ext_resource path="res://prefab/parallax_mountains.tscn" type="PackedScene" id=9]
+[ext_resource path="res://audio/ocean_waves.ogg" type="AudioStream" id=10]
 
 [node name="puzzle1" type="Node2D"]
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+[node name="audio" type="Node2D" parent="."]
+
+[node name="ocean" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 10 )
+autoplay = true
+
+[node name="parallax" type="ParallaxBackground" parent="."]
 layer = -1
 
-[node name="mountains" parent="ParallaxBackground" instance=ExtResource( 9 )]
+[node name="mountains" parent="parallax" instance=ExtResource( 9 )]
 
-[node name="bushes2" parent="ParallaxBackground" instance=ExtResource( 7 )]
+[node name="bushes2" parent="parallax" instance=ExtResource( 7 )]
 
-[node name="bushes1" parent="ParallaxBackground" instance=ExtResource( 8 )]
+[node name="bushes1" parent="parallax" instance=ExtResource( 8 )]
 
 [node name="puzzle1" parent="." instance=ExtResource( 3 )]
 position = Vector2( 512, 104 )

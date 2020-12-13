@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://script/puzzle_pillar.gd" type="Script" id=1]
 [ext_resource path="res://prefab/camera_snap.tscn" type="PackedScene" id=2]
@@ -7,6 +7,8 @@
 [ext_resource path="res://texture/platform_grass.png" type="Texture" id=5]
 [ext_resource path="res://script/wall.gd" type="Script" id=6]
 [ext_resource path="res://texture/dust1.png" type="Texture" id=7]
+[ext_resource path="res://audio/pillar.ogg" type="AudioStream" id=8]
+[ext_resource path="res://audio/pillar_stop.ogg" type="AudioStream" id=9]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 48 )
@@ -71,16 +73,22 @@ shape = SubResource( 2 )
 visible = false
 position = Vector2( 12, 52 )
 frames = SubResource( 7 )
-frame = 1
+frame = 3
 playing = true
 
 [node name="dustl" type="AnimatedSprite" parent="wall"]
 visible = false
 position = Vector2( -12, 52 )
 frames = SubResource( 7 )
-frame = 1
+frame = 3
 playing = true
 flip_h = true
+
+[node name="sound" type="AudioStreamPlayer2D" parent="wall"]
+stream = ExtResource( 8 )
+
+[node name="sound_stop" type="AudioStreamPlayer2D" parent="wall"]
+stream = ExtResource( 9 )
 
 [node name="camera_snap" parent="." instance=ExtResource( 2 )]
 position = Vector2( 32, 32 )

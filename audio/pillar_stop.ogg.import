@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/pillar_stop.ogg-0eb924a49e934c92454a8ac4e77a221d.oggstr"
+
+[deps]
+
+source_file="res://audio/pillar_stop.ogg"
+dest_files=[ "res://.import/pillar_stop.ogg-0eb924a49e934c92454a8ac4e77a221d.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0
