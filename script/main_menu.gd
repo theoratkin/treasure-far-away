@@ -6,9 +6,9 @@ onready var game = get_node("/root/root")
 
 var last_selected
 
-
 var ignore_input = false
 
+var _fade_signal_connected = false
 
 func _ready():
 	if name == "main":
@@ -66,9 +66,16 @@ func _handle_button(button):
 	if button == "go_to_main":
 		last_selected = get_node("buttons/continue")
 		visible = false
+		if not _fade_signal_connected:
+			game.camera.connect("on_fade_finish", self, "_on_fade_finish")
+			_fade_signal_connected = true
+		game.camera.fadein("go_to_main")
+	if button == "exit":
+		get_tree().quit()
+
+func _on_fade_finish(name):
+	if name == "go_to_main":
 		get_node("../main").visible = true
 		get_node("../main").focus()
 		get_node("../dialogue").visible = false
 		game.reset()
-	if button == "exit":
-		get_tree().quit()
