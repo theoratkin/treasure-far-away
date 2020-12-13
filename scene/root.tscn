@@ -58,31 +58,31 @@ region = Rect2( 0, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=5]
 atlas = ExtResource( 8 )
-region = Rect2( 8, 0, 8, 16 )
+region = Rect2( 40, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=6]
 atlas = ExtResource( 8 )
-region = Rect2( 16, 0, 8, 16 )
+region = Rect2( 24, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=7]
 atlas = ExtResource( 8 )
-region = Rect2( 48, 0, 8, 16 )
+region = Rect2( 32, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 8 )
-region = Rect2( 24, 0, 8, 16 )
+region = Rect2( 32, 112, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 8 )
-region = Rect2( 32, 0, 8, 16 )
+region = Rect2( 48, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=10]
 atlas = ExtResource( 8 )
-region = Rect2( 32, 112, 8, 16 )
+region = Rect2( 8, 0, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 8 )
-region = Rect2( 40, 0, 8, 16 )
+region = Rect2( 16, 0, 8, 16 )
 
 [sub_resource type="SpriteFrames" id=12]
 animations = [ {
@@ -91,29 +91,29 @@ animations = [ {
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 5 ), SubResource( 6 ) ],
+"frames": [ SubResource( 5 ) ],
 "loop": true,
-"name": "run",
+"name": "run_jump1",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 7 ) ],
-"loop": true,
-"name": "run_jump2",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 8 ), SubResource( 9 ) ],
+"frames": [ SubResource( 6 ), SubResource( 7 ) ],
 "loop": false,
 "name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 10 ) ],
+"frames": [ SubResource( 8 ) ],
 "loop": true,
 "name": "old",
 "speed": 2.0
 }, {
-"frames": [ SubResource( 11 ) ],
+"frames": [ SubResource( 9 ) ],
 "loop": true,
-"name": "run_jump1",
+"name": "run_jump2",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 10 ), SubResource( 11 ) ],
+"loop": true,
+"name": "run",
 "speed": 5.0
 } ]
 
@@ -123,31 +123,31 @@ region = Rect2( 0, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=14]
 atlas = ExtResource( 8 )
-region = Rect2( 8, 16, 8, 16 )
+region = Rect2( 40, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=15]
 atlas = ExtResource( 8 )
-region = Rect2( 16, 16, 8, 16 )
+region = Rect2( 24, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=16]
 atlas = ExtResource( 8 )
-region = Rect2( 48, 16, 8, 16 )
+region = Rect2( 32, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=17]
 atlas = ExtResource( 8 )
-region = Rect2( 24, 16, 8, 16 )
+region = Rect2( 16, 112, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=18]
 atlas = ExtResource( 8 )
-region = Rect2( 32, 16, 8, 16 )
+region = Rect2( 48, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=19]
 atlas = ExtResource( 8 )
-region = Rect2( 16, 112, 8, 16 )
+region = Rect2( 8, 16, 8, 16 )
 
 [sub_resource type="AtlasTexture" id=20]
 atlas = ExtResource( 8 )
-region = Rect2( 40, 16, 8, 16 )
+region = Rect2( 16, 16, 8, 16 )
 
 [sub_resource type="SpriteFrames" id=21]
 animations = [ {
@@ -156,29 +156,29 @@ animations = [ {
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 14 ), SubResource( 15 ) ],
+"frames": [ SubResource( 14 ) ],
 "loop": true,
-"name": "run",
+"name": "run_jump1",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 16 ) ],
-"loop": true,
-"name": "run_jump2",
-"speed": 5.0
-}, {
-"frames": [ SubResource( 17 ), SubResource( 18 ) ],
+"frames": [ SubResource( 15 ), SubResource( 16 ) ],
 "loop": false,
 "name": "jump",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 19 ) ],
+"frames": [ SubResource( 17 ) ],
 "loop": true,
 "name": "old",
 "speed": 2.0
 }, {
-"frames": [ SubResource( 20 ) ],
+"frames": [ SubResource( 18 ) ],
 "loop": true,
-"name": "run_jump1",
+"name": "run_jump2",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 19 ), SubResource( 20 ) ],
+"loop": true,
+"name": "run",
 "speed": 5.0
 } ]
 
@@ -258,6 +258,8 @@ texture = ExtResource( 12 )
 
 [node name="music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 11 )
+autoplay = true
+bus = "Music"
 
 [node name="camera" type="Camera2D" parent="."]
 position = Vector2( 40, 0 )
@@ -433,6 +435,7 @@ __meta__ = {
 [node name="print" type="AudioStreamPlayer" parent="gui/dialogue"]
 stream = ExtResource( 17 )
 volume_db = -10.0
+bus = "Sound"
 
 [node name="end" type="MarginContainer" parent="gui"]
 visible = false
@@ -602,8 +605,6 @@ alignment = 1
 margin_top = 39.0
 margin_right = 896.0
 margin_bottom = 93.0
-focus_neighbour_bottom = NodePath("../ru")
-focus_mode = 2
 theme = ExtResource( 2 )
 text = "Choose game language
 (Can be later changed in settings)
@@ -848,7 +849,7 @@ __meta__ = {
 
 [node name="buttons" type="VBoxContainer" parent="gui/options"]
 margin_right = 896.0
-margin_bottom = 94.0
+margin_bottom = 120.0
 custom_constants/separation = 10
 
 [node name="language" type="Label" parent="gui/options/buttons"]
@@ -880,7 +881,7 @@ margin_top = 52.0
 margin_right = 896.0
 margin_bottom = 68.0
 focus_neighbour_top = NodePath("../music")
-focus_neighbour_bottom = NodePath("../back")
+focus_neighbour_bottom = NodePath("../environment")
 focus_mode = 2
 theme = ExtResource( 2 )
 text = "Sound: 100%"
@@ -888,11 +889,24 @@ align = 1
 script = ExtResource( 5 )
 loc_prefix = "ui_options_"
 
-[node name="back" type="Label" parent="gui/options/buttons"]
+[node name="environment" type="Label" parent="gui/options/buttons"]
 margin_top = 78.0
 margin_right = 896.0
 margin_bottom = 94.0
 focus_neighbour_top = NodePath("../sound")
+focus_neighbour_bottom = NodePath("../back")
+focus_mode = 2
+theme = ExtResource( 2 )
+text = "Environment: 100%"
+align = 1
+script = ExtResource( 5 )
+loc_prefix = "ui_options_"
+
+[node name="back" type="Label" parent="gui/options/buttons"]
+margin_top = 104.0
+margin_right = 896.0
+margin_bottom = 120.0
+focus_neighbour_top = NodePath("../environment")
 focus_mode = 2
 theme = ExtResource( 2 )
 text = "Back"

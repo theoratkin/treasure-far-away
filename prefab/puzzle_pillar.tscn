@@ -73,22 +73,24 @@ shape = SubResource( 2 )
 visible = false
 position = Vector2( 12, 52 )
 frames = SubResource( 7 )
-frame = 3
+frame = 2
 playing = true
 
 [node name="dustl" type="AnimatedSprite" parent="wall"]
 visible = false
 position = Vector2( -12, 52 )
 frames = SubResource( 7 )
-frame = 3
+frame = 2
 playing = true
 flip_h = true
 
 [node name="sound" type="AudioStreamPlayer2D" parent="wall"]
 stream = ExtResource( 8 )
+bus = "Sound"
 
 [node name="sound_stop" type="AudioStreamPlayer2D" parent="wall"]
 stream = ExtResource( 9 )
+bus = "Sound"
 
 [node name="camera_snap" parent="." instance=ExtResource( 2 )]
 position = Vector2( 32, 32 )

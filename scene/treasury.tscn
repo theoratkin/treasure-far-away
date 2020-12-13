@@ -13,6 +13,7 @@
 [node name="wind" type="AudioStreamPlayer" parent="audio"]
 stream = ExtResource( 3 )
 autoplay = true
+bus = "Environment"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 layer = -1

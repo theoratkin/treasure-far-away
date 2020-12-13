@@ -32,7 +32,9 @@ animations = [ {
 
 [node name="ocean" type="AudioStreamPlayer" parent="audio"]
 stream = ExtResource( 9 )
+volume_db = -12.0
 autoplay = true
+bus = "Environment"
 
 [node name="parallax" type="ParallaxBackground" parent="."]
 layer = -1

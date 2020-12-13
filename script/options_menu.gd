@@ -9,17 +9,20 @@ var ignore_input = false
 onready var language_text = get_node("buttons/language")
 onready var music_text = get_node("buttons/music")
 onready var sound_text = get_node("buttons/sound")
+onready var environ_text = get_node("buttons/environment")
 
 const LANGUAGES = [ "en", "ru" ]
 
 var _language = 0
 var _music = 50
 var _sound = 100
+var _environment = 100
 
 func _ready():
 	language_text.set_value(tr("language"))
 	music_text.set_value("50%")
 	sound_text.set_value("100%")
+	environ_text.set_value("100%")
 
 
 func focus():
@@ -51,6 +54,16 @@ func set_language(lang):
 	language_text.set_value(tr("language"))
 	emit_signal("on_language_update")
 
+
+func _increment_volume(bus, volume) -> int:
+	volume += 10
+	if volume > 100:
+		volume = 0
+	var volumedb = linear2db(float(volume) / 100)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), volumedb)
+	return volume
+
+
 func _handle_button(button):
 	if button == "language":
 		_language += 1
@@ -58,14 +71,13 @@ func _handle_button(button):
 			_language = 0
 		set_language(LANGUAGES[_language])
 	if button == "music":
-		_music += 10
-		if _music > 100:
-			_music = 0
+		_music = _increment_volume("Music", _music)
 		music_text.set_value("%d%%" % _music)
 	if button == "sound":
-		_sound += 10
-		if _sound > 100:
-			_sound = 0
+		_sound = _increment_volume("Sound", _sound)
 		sound_text.set_value("%d%%" % _sound)
+	if button == "environment":
+		_environment = _increment_volume("Environment", _environment)
+		environ_text.set_value("%d%%" % _environment)
 	if button == "back":
 		back()

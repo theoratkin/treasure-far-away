@@ -49,6 +49,7 @@ extents = Vector2( 1, 16 )
 stream = ExtResource( 9 )
 volume_db = 10.0
 autoplay = true
+bus = "Environment"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 layer = -1
