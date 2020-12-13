@@ -69,4 +69,11 @@ level = "puzzle1"
 [node name="dialogue_zone" parent="." instance=ExtResource( 2 )]
 position = Vector2( 594, 72 )
 
+[node name="dialogue_end" parent="." instance=ExtResource( 2 )]
+position = Vector2( 0, 0 )
+monitoring = false
+dialogue_index = 8
+interlocutor_color = Color( 0.25098, 0.309804, 0.423529, 1 )
+
 [node name="end_timer" type="Timer" parent="."]
+one_shot = true

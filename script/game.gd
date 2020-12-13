@@ -135,6 +135,9 @@ func _on_dialogue_end(index):
 	if index == 6 or index == 7:
 		camera.fadeout()
 		_ending_scene()
+	if index == 8:
+		player.can_move = false
+		camera.fadein("end")
 
 
 func _ending_scene():
@@ -153,7 +156,7 @@ func _ending_scene():
 
 
 func _end():
-	camera.fadein("end")
+	get_node("intro/dialogue_end").start_dialogue()
 
 
 func _on_monk_stop():
