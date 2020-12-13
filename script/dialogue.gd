@@ -133,11 +133,11 @@ func _load_keys():
 	_keys = _get_keys_from_loc_file("res://loc/%s.%s.translation" % [loc, loc], dialogue_index)
 
 func _on_language_update():
-	if not dialogue_started:
-		return
 #	var key = _keys[_index - 1]
 #	var props1 = _parse_key(key)
 	_load_keys()
+	if not dialogue_started:
+		return
 #	var i = -1
 #	for k in _keys:
 #		i += 1 
