@@ -926,11 +926,14 @@ loc_prefix = "ui_"
 
 [node name="credits" type="MarginContainer" parent="gui"]
 visible = false
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-margin_top = -47.0
-margin_bottom = 47.0
+margin_left = -448.0
+margin_top = -81.0
+margin_right = 448.0
+margin_bottom = 81.0
 script = ExtResource( 13 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -938,8 +941,8 @@ __meta__ = {
 
 [node name="buttons" type="VBoxContainer" parent="gui/credits"]
 margin_right = 896.0
-margin_bottom = 94.0
-custom_constants/separation = 10
+margin_bottom = 162.0
+custom_constants/separation = 20
 
 [node name="developedby" type="Label" parent="gui/credits/buttons"]
 margin_right = 896.0
@@ -952,10 +955,36 @@ align = 1
 script = ExtResource( 9 )
 loc_prefix = "ui_credits_"
 
-[node name="back" type="Label" parent="gui/credits/buttons"]
-margin_top = 26.0
+[node name="music" type="Label" parent="gui/credits/buttons"]
+margin_top = 36.0
 margin_right = 896.0
-margin_bottom = 42.0
+margin_bottom = 52.0
+focus_neighbour_bottom = NodePath("../music")
+focus_mode = 2
+theme = ExtResource( 2 )
+text = "Song \"Omega Sagittarii\" by Coldest Winter"
+align = 1
+script = ExtResource( 9 )
+loc_prefix = "ui_credits_"
+
+[node name="sounds" type="Label" parent="gui/credits/buttons"]
+margin_top = 72.0
+margin_right = 896.0
+margin_bottom = 126.0
+focus_neighbour_bottom = NodePath("../music")
+focus_mode = 2
+theme = ExtResource( 2 )
+text = "Sound effects by InspectorJ, klankbeeld, kyles,
+janbezouska, bay_area_bob, FreqMan, Benboncan
+on freesound.org"
+align = 1
+script = ExtResource( 9 )
+loc_prefix = "ui_credits_"
+
+[node name="back" type="Label" parent="gui/credits/buttons"]
+margin_top = 146.0
+margin_right = 896.0
+margin_bottom = 162.0
 focus_neighbour_top = NodePath("../sound")
 focus_mode = 2
 theme = ExtResource( 2 )
