@@ -505,11 +505,14 @@ loc_prefix = "ui_"
 
 [node name="main" type="MarginContainer" parent="gui"]
 visible = false
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-margin_top = -47.0
-margin_bottom = 47.0
+margin_left = -448.0
+margin_top = -60.0
+margin_right = 448.0
+margin_bottom = 60.0
 script = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -771,10 +774,13 @@ one_shot = true
 
 [node name="pause" type="MarginContainer" parent="gui"]
 visible = false
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
+margin_left = -448.0
 margin_top = -47.0
+margin_right = 448.0
 margin_bottom = 47.0
 script = ExtResource( 7 )
 __meta__ = {
@@ -812,9 +818,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="options" type="Label" parent="gui/pause/buttons"]
-margin_top = 52.0
+margin_top = 26.0
 margin_right = 896.0
-margin_bottom = 68.0
+margin_bottom = 42.0
 focus_neighbour_top = NodePath("../skip")
 focus_neighbour_bottom = NodePath("../go_to_main")
 focus_mode = 2
@@ -825,9 +831,9 @@ script = ExtResource( 9 )
 loc_prefix = "ui_main_"
 
 [node name="go_to_main" type="Label" parent="gui/pause/buttons"]
-margin_top = 78.0
+margin_top = 52.0
 margin_right = 896.0
-margin_bottom = 94.0
+margin_bottom = 68.0
 focus_neighbour_top = NodePath("../options")
 focus_mode = 2
 theme = ExtResource( 2 )
@@ -838,11 +844,14 @@ loc_prefix = "ui_main_"
 
 [node name="options" type="MarginContainer" parent="gui"]
 visible = false
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-margin_top = -47.0
-margin_bottom = 47.0
+margin_left = -448.0
+margin_top = -60.0
+margin_right = 448.0
+margin_bottom = 60.0
 script = ExtResource( 10 )
 __meta__ = {
 "_edit_use_anchors_": false
