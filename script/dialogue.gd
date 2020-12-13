@@ -133,6 +133,7 @@ func _load_keys():
 func _on_language_update():
 	_load_keys()
 	set_text(tr(_keys[_index - 1]))
+	_update_choices_text()
 
 
 func _on_unpause():
