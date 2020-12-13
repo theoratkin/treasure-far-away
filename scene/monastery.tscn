@@ -138,6 +138,7 @@ frame = 1
 [node name="monk2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 910, 96 )
 animation = "idle_kid"
+frame = 1
 
 [node name="monk3" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 1080, 92 )
@@ -156,6 +157,7 @@ frame = 1
 position = Vector2( 1068, 96 )
 frames = SubResource( 10 )
 playing = true
+flip_h = true
 
 [node name="door" type="AnimatedSprite" parent="."]
 position = Vector2( 489, 88 )
