@@ -153,6 +153,7 @@ func _ending_scene():
 	var scene = load("res://prefab/fake_player_%s.tscn" % player.opposite_gender()).instance()
 	get_node("intro").add_child(scene)
 	get_node("intro/end_timer").connect("timeout", self, "_end")
+	get_node("intro/parallax/mountains").visible = true
 
 
 func _end():
