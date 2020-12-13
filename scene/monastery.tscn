@@ -112,6 +112,9 @@ position = Vector2( 1300, 72 )
 [node name="birch_tree2" parent="." instance=ExtResource( 10 )]
 position = Vector2( 900, 72 )
 
+[node name="birch_tree3" parent="." instance=ExtResource( 10 )]
+position = Vector2( 700, 72 )
+
 [node name="level" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
 cell_size = Vector2( 8, 8 )
@@ -123,12 +126,15 @@ tile_data = PoolIntArray( 62, 1, 393216, 63, 1, 393217, 64, 1, 393217, 65, 1, 39
 
 [node name="guard1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 486, 56 )
+frame = 1
 
 [node name="guide1" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 755, 96 )
+frame = 1
 
 [node name="guide2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 765, 96 )
+frame = 1
 gender = 1
 
 [node name="monk" parent="monks" instance=ExtResource( 4 )]
@@ -138,7 +144,6 @@ frame = 1
 [node name="monk2" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 910, 96 )
 animation = "idle_kid"
-frame = 1
 
 [node name="monk3" parent="monks" instance=ExtResource( 4 )]
 position = Vector2( 1080, 92 )
