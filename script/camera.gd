@@ -19,6 +19,8 @@ func _ready():
 
 
 func _process(_delta):
+	if not follow_object:
+		follow_object = player
 	global_position.x = follow_object.global_position.x
 
 
