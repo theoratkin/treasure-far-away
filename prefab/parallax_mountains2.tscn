@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=2]
 
-[ext_resource path="res://texture/parallax_mountains_2.png" type="Texture" id=1]
+[ext_resource path="res://texture/parallax_mountains_3.png" type="Texture" id=1]
 
 [node name="mountains" type="ParallaxLayer"]
 motion_scale = Vector2( 0.05, 1 )
