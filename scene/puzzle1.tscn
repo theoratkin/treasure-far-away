@@ -38,10 +38,10 @@ position = Vector2( 96, -56 )
 texture = ExtResource( 5 )
 
 [node name="dustr" parent="puzzle1/wall" index="2"]
-frame = 3
+frame = 1
 
 [node name="dustl" parent="puzzle1/wall" index="3"]
-frame = 3
+frame = 1
 
 [node name="camera_snap" parent="puzzle1" index="2"]
 position = Vector2( 48, 32 )
@@ -62,10 +62,10 @@ position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
 
 [node name="dustr" parent="puzzle2/wall" index="2"]
-frame = 3
+frame = 1
 
 [node name="dustl" parent="puzzle2/wall" index="3"]
-frame = 3
+frame = 1
 
 [node name="camera_snap" parent="puzzle2" index="2"]
 position = Vector2( 64, 32 )
@@ -90,10 +90,10 @@ position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
 
 [node name="dustr" parent="puzzle3/wall" index="2"]
-frame = 3
+frame = 1
 
 [node name="dustl" parent="puzzle3/wall" index="3"]
-frame = 3
+frame = 1
 
 [node name="camera_snap" parent="puzzle3" index="2"]
 position = Vector2( 64, 32 )
@@ -118,10 +118,10 @@ position = Vector2( 128, -72 )
 texture = ExtResource( 5 )
 
 [node name="dustr" parent="puzzle4/wall" index="2"]
-frame = 3
+frame = 1
 
 [node name="dustl" parent="puzzle4/wall" index="3"]
-frame = 3
+frame = 1
 
 [node name="camera_snap" parent="puzzle4" index="2"]
 position = Vector2( 64, 32 )

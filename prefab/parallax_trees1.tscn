@@ -11,4 +11,4 @@ position = Vector2( 300, 52 )
 texture = ExtResource( 1 )
 offset = Vector2( 1024, 0 )
 region_enabled = true
-region_rect = Rect2( 0, 0, 3000, 104 )
+region_rect = Rect2( 0, 0, 3000, 128 )
