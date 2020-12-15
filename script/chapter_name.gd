@@ -10,7 +10,6 @@ func _ready():
 
 func display(key, delay = 1):
 	_loc_key = key
-	visible = true
 	$timer.start(delay)
 
 
