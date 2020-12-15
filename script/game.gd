@@ -122,6 +122,7 @@ func _on_dialogue_end(index):
 		get_node("gui/chapter").display("ui_chapter_intro")
 	if index == 3:
 		get_node("monastery/door").play("open")
+		get_node("monastery/door/sound").play()
 		get_node("monastery/monks/guard1").play("point")
 	if index == 4:
 		player.can_move = false

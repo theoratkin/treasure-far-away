@@ -21,3 +21,5 @@ Developed by Theogen Ratin.
 	- ["Rockfall in mine.wav" by Benboncan](https://freesound.org/people/Benboncan/sounds/60085/)
 
 	- ["Door, Wooden, Close, A (H6 MS).wav" by InspectorJ](https://freesound.org/people/InspectorJ/sounds/411789/)
+
+- [Door sound by rambler52](https://freesound.org/people/rambler52/sounds/455321/)
