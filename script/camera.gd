@@ -19,7 +19,7 @@ func _ready():
 
 
 func _process(_delta):
-	if not follow_object:
+	if not follow_object.is_inside_tree():
 		follow_object = player
 	global_position.x = follow_object.global_position.x
 
