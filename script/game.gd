@@ -132,7 +132,7 @@ func _on_dialogue_end(index):
 		get_node("monastery/monks/guide2").walk(860)
 	if index == 5:
 		player.can_move = false
-		camera.fadein("epilogue")
+		camera.fadein("epilogue", false)
 	if index == 6 or index == 7:
 		camera.fadeout()
 		_ending_scene()
