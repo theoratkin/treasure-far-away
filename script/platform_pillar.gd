@@ -33,6 +33,8 @@ func elevate():
 
 
 func set_height(h):
+	if height == h:
+		return
 	height = h
 	move.y = _height_to_y(h)
 	if not _sound.playing:
